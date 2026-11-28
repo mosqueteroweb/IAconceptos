@@ -279,3 +279,106 @@ for k, im in enumerate(variantes):
     dt.text((x + W / 2, W + 72), f"semilla {k + 1}", fill=(82, 96, 109), font=f_s, anchor="mm")
 tira.save(OUT / "difusion-semillas.webp", "WEBP", quality=88)
 print("Diagramas de ampliación listos")
+
+
+# ------------------------------------------------------------------ Hardware (módulo 9)
+# H1. CPU (pocos núcleos grandes) frente a GPU (muchos núcleos pequeños)
+def cpu_gpu():
+    b = ""
+    # CPU
+    b += t(190, 38, "CPU: pocos núcleos muy versátiles", 16.5, C['blue'], weight=700)
+    b += f"<rect x='40' y='56' width='300' height='196' rx='12' fill='{C['soft']}' stroke='{C['line']}'/>"
+    for f in range(2):
+        for c in range(4):
+            x, y = 58 + c * 70, 74 + f * 86
+            b += (f"<rect x='{x}' y='{y}' width='54' height='70' rx='8' fill='{C['blue']}' fill-opacity='0.16' "
+                  f"stroke='{C['blue']}' stroke-width='2'/>") + t(x + 27, y + 40, "núcleo", 11.5, C['blue'], weight=600)
+    b += t(190, 278, "Cada núcleo hace cualquier tarea,", 13.5, C['sub'])
+    b += t(190, 296, "pero son pocos (de 8 a 24).", 13.5, C['sub'])
+    # GPU
+    b += t(570, 38, "GPU: miles de núcleos sencillos", 16.5, C['green'], weight=700)
+    b += f"<rect x='420' y='56' width='300' height='196' rx='12' fill='{C['soft']}' stroke='{C['line']}'/>"
+    for f in range(14):
+        for c in range(22):
+            x, y = 432 + c * 12.9, 66 + f * 12.9
+            b += f"<rect x='{x:.1f}' y='{y:.1f}' width='9.6' height='9.6' rx='2' fill='{C['green']}' fill-opacity='0.55'/>"
+    b += t(570, 278, "Todos hacen la misma operación", 13.5, C['sub'])
+    b += t(570, 296, "sencilla a la vez, con datos distintos.", 13.5, C['sub'])
+    # pie
+    b += f"<rect x='40' y='318' width='680' height='46' rx='10' fill='{C['amber']}' fill-opacity='0.12' stroke='{C['amber']}'/>"
+    b += t(380, 347, "Una red neuronal son millones de multiplicaciones y sumas independientes: trabajo para la GPU", 14.5, weight=600)
+    svg("cpu-gpu", 760, 380, b)
+
+
+cpu_gpu()
+
+
+# ------------------------------------------------------------------ Machine Learning (módulo 4)
+# M1. Curvas de error de entrenamiento y validación: cuándo empieza el sobreajuste
+def sobreajuste():
+    x0, x1, y0, y1 = 90, 720, 330, 70      # ejes: x0..x1 a lo ancho, y0 (abajo) .. y1 (arriba)
+    def px(u): return x0 + u * (x1 - x0)
+    def py(v): return y0 - v * (y0 - y1)
+    ent = [(u, 0.08 + 0.84 * math.exp(-4.2 * u)) for u in [i / 60 for i in range(61)]]
+    val = [(u, 0.25 + 0.67 * math.exp(-4.5 * u) + 1.1 * max(0, u - 0.36) ** 1.6) for u in [i / 60 for i in range(61)]]
+    umin = min(val, key=lambda p: p[1])[0]
+    b = ""
+    b += f"<rect x='{x0}' y='{y1 - 10}' width='{px(umin) - x0:.1f}' height='{y0 - y1 + 10}' fill='{C['green']}' fill-opacity='0.07'/>"
+    b += f"<rect x='{px(umin):.1f}' y='{y1 - 10}' width='{x1 - px(umin):.1f}' height='{y0 - y1 + 10}' fill='{C['red']}' fill-opacity='0.07'/>"
+    b += t((x0 + px(umin)) / 2, y1 + 10, "Aprende el patrón", 14.5, C['green'], weight=700)
+    b += t((px(umin) + x1) / 2, y1 + 10, "Memoriza: sobreajuste", 14.5, C['red'], weight=700)
+    b += arrow(x0, y0, x1 + 14, y0, C['sub']) + arrow(x0, y0, x0, y1 - 22, C['sub'])
+    b += t((x0 + x1) / 2, y0 + 34, "Tiempo de entrenamiento (pasadas por los datos)", 14, C['sub'])
+    b += (f"<text x='38' y='{(y0 + y1) / 2}' font-size='14' fill='{C['sub']}' text-anchor='middle' "
+          f"transform='rotate(-90 38 {(y0 + y1) / 2})'>Error (pérdida)</text>")
+    for pts, col in ((ent, C['blue']), (val, C['amber'])):
+        d = "M " + " L ".join(f"{px(u):.1f} {py(v):.1f}" for u, v in pts)
+        b += f"<path d='{d}' fill='none' stroke='{col}' stroke-width='3.5' stroke-linecap='round'/>"
+    b += t(px(1) - 4, py(ent[-1][1]) - 12, "entrenamiento", 14.5, C['blue'], "end", 700)
+    b += t(px(1) - 4, py(val[-1][1]) - 12, "validación", 14.5, C['amber'], "end", 700)
+    xm = px(umin)
+    b += f"<line x1='{xm:.1f}' y1='{y1 + 22}' x2='{xm:.1f}' y2='{y0}' stroke='{C['ink']}' stroke-width='1.6' stroke-dasharray='6 5'/>"
+    b += t(xm + 8, y1 + 40, "aquí conviene parar", 13, C['ink'], "start", 600)
+    svg("sobreajuste", 760, 380, b)
+
+
+sobreajuste()
+
+
+# ------------------------------------------------------------------ Multimodalidad (módulo 6)
+# E1. Mapa de significados: los embeddings, en dos dimensiones
+def mapa_embeddings():
+    b = f"<rect x='30' y='14' width='700' height='410' rx='12' fill='{C['soft']}' stroke='{C['line']}'/>"
+    def punto(x, y, p, col, dx=10, anchor="start"):
+        return (f"<circle cx='{x}' cy='{y}' r='6' fill='{col}'/>" + t(x + dx, y + 5, p, 15, C['ink'], anchor, 600))
+    grupos = [
+        ("animales", C['amber'], [(120, 110, "perro"), (205, 82, "gato"), (95, 168, "lobo")], (150, 50)),
+        ("vehículos", C['blue'], [(110, 320, "coche"), (190, 352, "moto"), (95, 385, "autobús")], (150, 300)),
+        ("frutas", C['green'], [(560, 330, "manzana"), (640, 360, "pera"), (585, 392, "plátano")], (600, 305)),
+    ]
+    for nombre, col, pts, (lx, ly) in grupos:
+        xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+        cx, cy = sum(xs) / 3 + 25, sum(ys) / 3
+        b += f"<ellipse cx='{cx:.0f}' cy='{cy:.0f}' rx='105' ry='62' fill='{col}' fill-opacity='0.10' stroke='{col}' stroke-dasharray='5 4'/>"
+        b += t(cx, cy - 70, nombre, 13, col, weight=700)
+        for x, y, p in pts:
+            b += punto(x, y, p, col)
+    # Relaciones: hombre→mujer y rey→reina (el mismo desplazamiento)
+    dx, dy = 120, -40
+    for (x, y, a, c) in [(480, 250, "hombre", "mujer"), (480, 150, "rey", "reina")]:
+        b += arrow(x + 6, y, x + dx - 8, y + dy + 3, C['violet'], 2.6)
+        b += punto(x, y, a, C['violet'], -10, "end") + punto(x + dx, y + dy, c, C['violet'])
+    b += t(470, 284, "las dos flechas van en la misma dirección", 13, C['violet'])
+    # CLIP: una foto junto a su palabra
+    fx, fy = 172, 120
+    b += (f"<rect x='{fx}' y='{fy}' width='74' height='58' rx='6' fill='#fff' stroke='{C['amber']}' stroke-width='2'/>"
+          f"<rect x='{fx + 6}' y='{fy + 6}' width='62' height='40' rx='3' fill='{C['amber']}' fill-opacity='0.18'/>"
+          f"<ellipse cx='{fx + 37}' cy='{fy + 32}' rx='15' ry='9' fill='{C['amber']}'/>"
+          f"<circle cx='{fx + 52}' cy='{fy + 22}' r='7' fill='{C['amber']}'/>"
+          f"<rect x='{fx + 25}' y='{fy + 38}' width='4' height='8' fill='{C['amber']}'/><rect x='{fx + 43}' y='{fy + 38}' width='4' height='8' fill='{C['amber']}'/>")
+    b += t(fx + 84, fy + 26, "una foto de un perro", 12.5, C['sub'], "start")
+    b += t(fx + 84, fy + 42, "cae junto a «perro»", 12.5, C['sub'], "start")
+    svg("embeddings-mapa", 760, 440, b)
+
+
+mapa_embeddings()

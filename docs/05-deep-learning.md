@@ -51,6 +51,14 @@ La información fluye hacia delante, de la entrada a la salida, en lo que se lla
 !!! example "¿Cuántos parámetros tiene una red?"
     Cada conexión tiene un peso y cada neurona un sesgo. Una red modesta para reconocer dígitos (784 → 128 → 10 neuronas) ya tiene unos **100 000 parámetros**. GPT-3 tenía **175 000 millones**, y los modelos más grandes actuales superan el **billón**. Entrenar consiste, precisamente, en encontrar buenos valores para todos ellos.
 
+### Por qué se dice que es una «caja negra»
+
+Lo que aprende una red no queda escrito en ninguna parte como reglas («si tiene bigotes, es un gato»). Queda **repartido entre millones de pesos**, y cada peso es solo un número. Puedes abrir el modelo y verlos todos, pero no dicen nada por sí solos: nadie puede leerlos y explicar «la red ha decidido esto porque…». Ni siquiera quienes la han creado. Por eso se dice que es una **caja negra**: se ve lo que entra y lo que sale, pero no por qué.
+
+Esto puede esconder errores. En un experimento de 2016, unos investigadores entrenaron un modelo para distinguir **lobos** de **perros husky** con fotos en las que, a propósito, los lobos casi siempre aparecían sobre nieve. El modelo acertaba mucho, pero al usar una herramienta para ver en qué se fijaba descubrieron que **no miraba al animal, sino la nieve del fondo**: un husky en la nieve era, para él, un lobo.
+
+Cuando una IA ayuda a decidir un préstamo, un diagnóstico o una nota, hay que poder saber por qué decide lo que decide. Por eso se investigan técnicas para «abrir» la caja negra (la llamada **IA explicable**), y por eso la transparencia es uno de los grandes retos éticos ([módulo 11](11-etica.md)).
+
 <figure markdown="span">
   ![Comparación entre machine learning clásico con extracción manual de características y deep learning con extracción automática](img/orig/05-deep-learning-1.webp){ width="500" loading=lazy }
   <figcaption>En el Machine Learning clásico una persona decide qué características medir; en el Deep Learning, la propia red las descubre.</figcaption>

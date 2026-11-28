@@ -124,15 +124,33 @@ Etiquetar a mano millones de ejemplos es carísimo. El aprendizaje **autosupervi
 
 ## 5. ¿Cómo sabemos si un modelo funciona?
 
-Un modelo que acierta el 100 % de los ejemplos con los que se entrenó no tiene mérito: podría habérselos **memorizado**. Lo importante es que acierte con datos **nuevos**. Por eso los datos se dividen:
+Un modelo que acierta el 100 % de los ejemplos con los que se entrenó no tiene mérito: podría habérselos **memorizado**. Lo importante es que acierte con datos **nuevos**. Por eso los datos se dividen en tres partes:
 
-- **Conjunto de entrenamiento** (≈ 80 %): para aprender.
-- **Conjunto de prueba** (≈ 20 %): se guarda aparte y solo se usa al final, como un examen con preguntas que el alumno no ha visto.
+- **Conjunto de entrenamiento** (≈ 70-80 %): para aprender.
+- **Conjunto de validación** (≈ 10-15 %): no se usa para aprender, sino para **vigilar** el entrenamiento. Cada cierto tiempo se mide cuánto se equivoca el modelo con estos datos, que no está usando para aprender.
+- **Conjunto de prueba** (≈ 10-20 %): se guarda aparte y solo se usa al final, como un examen con preguntas que el alumno no ha visto.
 
 !!! warning "Sobreajuste (*overfitting*)"
     Es el error más típico: el modelo se aprende de memoria los datos de entrenamiento, incluido su «ruido», y luego falla con datos nuevos. Es como el estudiante que memoriza las respuestas del examen del año pasado en lugar de entender la materia. Lo contrario, un modelo demasiado simple que no capta el patrón, se llama **subajuste**.
 
-Además, la «precisión» puede engañar. Si solo el 1 % de las transacciones son fraudulentas, un modelo que diga siempre «legítima» acierta el 99 %… y no sirve para nada. Por eso se usan otras métricas, como la **sensibilidad** (¿cuántos fraudes reales detecta?) y la **precisión** (de los que marca como fraude, ¿cuántos lo son?).
+### Cómo se ve el sobreajuste
+
+El conjunto de validación sirve precisamente para detectarlo. Durante el entrenamiento se dibujan dos curvas: cuánto se equivoca el modelo con los datos de entrenamiento y cuánto con los de validación. A ese error se le llama **pérdida** ([módulo 5](05-deep-learning.md#3-como-aprenden-el-proceso-de-entrenamiento)).
+
+<figure markdown="span">
+  ![Dos curvas de error. La de entrenamiento baja todo el rato. La de validación baja al principio, llega a un mínimo y después sube: a partir de ahí el modelo memoriza](img/diagramas/sobreajuste.svg){ .diagrama width="760" }
+</figure>
+
+Al principio, el error baja en las dos: el modelo está aprendiendo el patrón. Llega un momento en que el error de entrenamiento sigue bajando, pero el de validación **deja de bajar y empieza a subir**. El modelo ya no aprende nada útil: está memorizando los ejemplos concretos. Ese es el momento de parar, o de conseguir más datos o usar un modelo más pequeño. Verás gráficas como esta en la segunda parte, cuando entrenes tus propios modelos ([módulos 18](18-fine-tuning.md) y [21](21-pre-entrenamiento.md)).
+
+### Acertar mucho no siempre es bueno
+
+El porcentaje de aciertos, la **exactitud**, puede engañar. Si solo el 1 % de las transacciones son fraudulentas, un modelo que diga siempre «legítima» acierta el 99 %… y no detecta ni un solo fraude. Por eso se usan otras dos métricas. Un ejemplo: de 1 000 transacciones, 10 son fraude. Un modelo marca 8 como fraude, y de esas 8 acierta 6.
+
+- **Sensibilidad:** de los fraudes reales, ¿cuántos detecta? 6 de 10, el **60 %**.
+- **Precisión:** de los que marca como fraude, ¿cuántos lo son de verdad? 6 de 8, el **75 %**.
+
+Su exactitud es del 99,4 %, casi la misma que la del modelo que nunca detecta nada, pero este sí sirve para algo.
 
 ## Para ampliar
 

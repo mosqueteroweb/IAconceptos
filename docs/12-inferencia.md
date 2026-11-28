@@ -39,7 +39,7 @@ Los tokens importan porque:
 
 ## 3. De tokens a significado: los *embeddings*
 
-Dentro del modelo, cada token se convierte en un **vector**: una lista de miles de números que representa su significado ([módulo 6](06-multimodalidad.md)). Las palabras de significado parecido quedan cerca en ese espacio («rey» y «monarca»), y algunas relaciones se convierten en direcciones (de «hombre» a «mujer» se va en la misma dirección que de «rey» a «reina»).
+Dentro del modelo, cada token se convierte en un **vector**: una lista de miles de números que representa su significado (el «mapa de significados» del [módulo 6](06-multimodalidad.md#como-lee-una-maquina-tokens-y-embeddings)). Las palabras de significado parecido quedan cerca en ese espacio («rey» y «monarca»), y algunas relaciones se convierten en direcciones (de «hombre» a «mujer» se va en la misma dirección que de «rey» a «reina»).
 
 A ese espacio interno de representaciones se le llama a veces **espacio latente**. La analogía:
 

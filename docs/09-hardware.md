@@ -18,6 +18,24 @@ No es lo mismo **entrenar** un modelo como GPT o Gemini desde cero, **ajustarlo*
 
 Es el corazón de la operación. Para entrenar un gran modelo no se usa «una GPU», sino **miles de GPUs de centro de datos** trabajando en paralelo durante semanas o meses sin parar.
 
+### Por qué una GPU y no una CPU
+
+<figure markdown="span">
+  ![A la izquierda, una CPU con ocho núcleos grandes. A la derecha, una GPU con cientos de núcleos pequeños que hacen la misma operación a la vez](img/diagramas/cpu-gpu.svg){ .diagrama width="760" }
+</figure>
+
+La **CPU**, el procesador principal del ordenador, tiene pocos núcleos (normalmente entre 8 y 24), pero cada uno es muy versátil: hace cualquier tarea, por complicada que sea, y salta rápidamente de una a otra. La **GPU** (la tarjeta gráfica) tiene **miles de núcleos** mucho más sencillos (una RTX 5060 Ti, unos 4 600) que hacen **la misma operación a la vez** sobre datos distintos.
+
+!!! tip "Una analogía: la cocina de un restaurante"
+    La CPU es un equipo de unos pocos chefs expertos: saben preparar cualquier plato, pero son pocos. La GPU es un ejército de miles de pinches que solo saben pelar patatas. Si hay que pelar un millón de patatas, los pinches terminan muchísimo antes.
+
+¿Y por qué la IA es «pelar patatas»? Porque lo que hace una red neuronal ([módulo 5](05-deep-learning.md)) es, sobre todo, **multiplicar y sumar números**: cada neurona multiplica sus entradas por sus pesos y suma los resultados. Un modelo tiene miles de millones de pesos, y la mayoría de esas cuentas **no dependen unas de otras**, así que se pueden hacer todas a la vez. Es el mismo tipo de trabajo para el que nacieron las GPU: en un videojuego calculan a la vez el color de millones de píxeles.
+
+!!! info "La VRAM: la memoria de la tarjeta gráfica"
+    La GPU tiene **su propia memoria**, la **VRAM** (memoria de vídeo), separada de la RAM del ordenador. Para que la GPU trabaje a toda velocidad, el modelo entero tiene que **caber dentro de la VRAM**. Si no cabe, o no arranca, o hay que repartirlo con la RAM, y entonces va muchísimo más lento. Por eso, para usar IA en tu ordenador, al elegir una tarjeta gráfica importa más **cuánta VRAM tiene** que su potencia. Cuánta hace falta para cada modelo, en el [apartado 5](#5-cuanta-memoria-necesita-un-modelo); y una alternativa, la memoria unificada de los Mac, al final de ese mismo apartado.
+
+### Las GPU de los centros de datos
+
 <figure markdown="span">
   ![Pasillo de un centro de datos con filas de servidores](img/orig/09-hardware-1.webp){ width="460" loading=lazy }
 </figure>
@@ -95,6 +113,12 @@ Para **usar** un modelo (inferencia), la cuenta básica es:
 \[ \text{memoria} \approx \text{n.º de parámetros} \times \text{bytes por parámetro} \; (+\,10\text{-}20\,\% \text{ extra}) \]
 
 Los modelos se pueden **cuantizar**, es decir, guardar sus números con menos precisión: 16 bits (2 bytes), 8 bits (1 byte) o 4 bits (0,5 bytes). A 4 bits pierden muy poca calidad y ocupan la cuarta parte.
+
+!!! example "Un ejemplo resuelto"
+    Un modelo de **8 000 millones de parámetros** (8B) guardado a **4 bits**:
+
+    - **Los pesos:** 8 000 millones × 0,5 bytes = 4 000 millones de bytes = **4 GB**.
+    - **Con el extra** del 10-20 %: unos **5 GB** en total, que es lo que necesitas libre en la VRAM. Es la cifra que verás en la tabla.
 
 | Tamaño del modelo | 16 bits | 8 bits | 4 bits | ¿Dónde cabe (a 4 bits)? |
 |---|---|---|---|---|

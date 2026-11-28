@@ -61,7 +61,7 @@ El pre-entrenamiento es, en esencia, este bucle repetido cientos de miles de vec
 3. Medir el error con la **pérdida** (*loss*, entropía cruzada): cuánta probabilidad dio el modelo a la respuesta correcta.
 4. Usar la **retropropagación** ([módulo 5](05-deep-learning.md)) para ajustar un poco todos los parámetros en la dirección que reduce el error.
 
-Se vigila la pérdida con textos que el modelo nunca ve durante el entrenamiento (**validación**) para comprobar que **generaliza** en lugar de memorizar. Es exactamente lo que harás en la práctica, a escala de juguete.
+Se vigila la pérdida con textos que el modelo nunca ve durante el entrenamiento (**validación**) para comprobar que **generaliza** en lugar de memorizar ([módulo 4](04-machine-learning.md#como-se-ve-el-sobreajuste)). Es exactamente lo que harás en la práctica, a escala de juguete.
 
 ## 5. El camino completo
 

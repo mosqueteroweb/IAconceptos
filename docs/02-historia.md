@@ -80,6 +80,8 @@ Tras el último invierno, a finales de los 90 y en los 2000 se impuso un enfoque
 
 El cambio de paradigma fue fundamental: en lugar de programar a mano las reglas del conocimiento, se le da a la máquina **muchos ejemplos** y un algoritmo para que **descubra ella misma los patrones**. Este enfoque resultó mucho más robusto y escalable.
 
+Son las dos grandes formas de hacer IA que has visto en este módulo: la **IA simbólica**, basada en reglas escritas por personas (ELIZA, los sistemas expertos, Deep Blue), y la **IA basada en aprendizaje** (AlexNet, AlphaGo, ChatGPT). Las comparas con detalle en el [módulo 3](03-tipos-de-ia.md#2-las-tres-ramas-principales-de-la-ia).
+
 <figure markdown="span">
   ![Diagrama de círculos: IA contiene Machine Learning, que contiene Deep Learning](img/orig/02-historia-3.webp){ width="400" loading=lazy }
   <figcaption>El Deep Learning es una parte del Machine Learning, que a su vez es una parte de la IA.</figcaption>
@@ -87,7 +89,7 @@ El cambio de paradigma fue fundamental: en lugar de programar a mano las reglas 
 
 Figuras como **Geoffrey Hinton, Yann LeCun y Yoshua Bengio**, conocidos como los «padrinos del Deep Learning», siguieron investigando en redes neuronales cuando casi nadie creía en ellas. LeCun, por ejemplo, creó en los 90 redes convolucionales que leían cheques bancarios.
 
-El momento decisivo llegó en **2012**: **AlexNet**, una red neuronal profunda creada por Alex Krizhevsky, Ilya Sutskever y Geoffrey Hinton, ganó el concurso de reconocimiento de imágenes **ImageNet** con un error (*top-5*) del **15,3 %**, frente al 26,2 % del segundo clasificado, casi 11 puntos menos. Fue el «momento Sputnik» del Deep Learning: demostró su poder y provocó una avalancha de inversión y talento.
+El momento decisivo llegó en **2012**: **AlexNet**, una red neuronal profunda creada por Alex Krizhevsky, Ilya Sutskever y Geoffrey Hinton, ganó el concurso de reconocimiento de imágenes **ImageNet** con muchísimos menos errores que el resto de participantes, que usaban técnicas clásicas. Fue el «momento Sputnik» del Deep Learning: demostró su poder y provocó una avalancha de inversión y talento.
 
 Los reconocimientos llegaron después:
 

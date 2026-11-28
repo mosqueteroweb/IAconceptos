@@ -60,6 +60,10 @@ flowchart TB
     C --> D(["Asistente conversacional"])
 ```
 
+¿Por qué no basta con la primera fase? Porque un modelo que solo ha aprendido a continuar textos hace exactamente eso: **continuar**. Si a un modelo recién preentrenado le escribes «¿Cuál es la capital de Francia?», puede responder «¿Cuál es la capital de Alemania? ¿Cuál es la capital de Italia?…». Ha visto muchas listas de preguntas de examen, y lo más probable después de una pregunta así es… otra pregunta.
+
+Por eso hacen falta las otras dos fases. Con el **ajuste con instrucciones** aprende, a partir de miles de ejemplos, que tras una pregunta viene una respuesta. Con el **refuerzo con preferencias humanas**, personas que comparan respuestas le enseñan cuáles preferimos: útiles, claras y sin contenido dañino. Lo verás en la práctica en los módulos [18](18-fine-tuning.md) y [21](21-pre-entrenamiento.md).
+
 Cuando le preguntas «Explica la fotosíntesis», el modelo no consulta una respuesta guardada: toma tu pregunta como inicio de un texto y **genera la respuesta token a token**, eligiendo cada vez una continuación probable. Es un «autocompletado» extraordinariamente sofisticado, con capacidades que surgen de la escala.
 
 !!! info "Novedades recientes que conviene conocer"
@@ -68,8 +72,24 @@ Cuando le preguntas «Explica la fotosíntesis», el modelo no consulta una resp
     - **Agentes:** sistemas que encadenan acciones de forma autónoma (navegar por webs, escribir y probar código, rellenar formularios) para completar una tarea.
     - **Ventana de contexto:** la cantidad de texto que el modelo «tiene delante» a la vez. Ha pasado de unas pocas páginas a cientos o miles de páginas.
 
-!!! warning "Las alucinaciones"
-    Como generan el texto **más probable** y no el **comprobado**, los LLM pueden inventar datos, citas, referencias o enlaces con total convicción. **Verifica siempre** la información importante. (Muchos enlaces de la primera versión de este curso eran inventados por una IA: parecían reales, pero no existían).
+### Por qué se inventa cosas: las alucinaciones
+
+Una **alucinación** es una respuesta que suena segura y está bien escrita, pero es falsa: un dato, una cita, un libro o un enlace que no existe.
+
+Se entiende con lo que acabas de ver. Imagina que le preguntas por un libro con un título que te acabas de inventar: «¿Quién escribió *Los relojes de Valdemora*?». El modelo ha visto millones de frases del tipo «*tal libro* fue escrito por…», y en todas viene después un nombre. Así que hace lo único que sabe hacer, **continuar el texto con lo más probable**, y escribe un autor verosímil, quizá con un año y una editorial. No miente a propósito: no consulta ninguna base de datos ni comprueba nada; genera un texto que «suena» a respuesta correcta.
+
+Pasa sobre todo:
+
+- con datos **poco conocidos**, que aparecían pocas veces en sus textos de entrenamiento: una cita exacta, una cifra, un enlace concreto;
+- con preguntas que **dan por hecho algo falso**, como la del ejemplo;
+- con hechos **posteriores a su entrenamiento**, si no puede buscar en internet.
+
+!!! warning "Cómo protegerte"
+    - **Verifica siempre** los datos importantes en una fuente fiable.
+    - Usa asistentes con **búsqueda web** y **pide las fuentes**. Después ábrelas: también pueden ser inventadas.
+    - Puedes pedirle que diga «no lo sé» si no está seguro. Ayuda, pero no lo garantiza.
+
+    Muchos enlaces de la primera versión de este curso eran inventados por una IA: parecían reales, pero no existían.
 
 ## 3. Generación de imágenes: los modelos de difusión
 

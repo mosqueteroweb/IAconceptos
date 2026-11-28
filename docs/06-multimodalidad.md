@@ -33,7 +33,18 @@ El **PLN** (*NLP*, en inglés) se ocupa de la **interacción entre ordenadores y
 
 ### ¿Cómo «lee» una máquina? Tokens y *embeddings*
 
-Los modelos no ven letras ni palabras como nosotros, sino **tokens**: trozos de palabra. Por ejemplo, «inteligentemente» podría partirse en «intelig» + «ente» + «mente». Cada token se convierte en un **vector de números** (*embedding*) de forma que las palabras con significado parecido quedan **cerca** en ese «espacio de significados». El ejemplo clásico: *rey − hombre + mujer ≈ reina*.
+Los modelos no ven letras ni palabras como nosotros, sino **tokens**: trozos de palabra. Por ejemplo, «inteligentemente» podría partirse en «intelig» + «ente» + «mente» (lo verás a fondo en el [módulo 12](12-inferencia.md#2-tokens-las-piezas-con-las-que-trabaja)). Cada token se convierte en un **vector de números** (*embedding*) de forma que las palabras con significado parecido quedan **cerca** en ese «espacio de significados». El ejemplo clásico: *rey − hombre + mujer ≈ reina*.
+
+Imagínalo como un **mapa de significados**:
+
+<figure markdown="span">
+  ![Mapa con tres grupos de palabras cercanas: animales, vehículos y frutas. Una foto de un perro aparece junto a la palabra perro. Dos flechas paralelas van de hombre a mujer y de rey a reina](img/diagramas/embeddings-mapa.svg){ .diagrama width="760" }
+  <figcaption>Un mapa de significados simplificado a dos dimensiones. Los de verdad tienen cientos o miles.</figcaption>
+</figure>
+
+Cada palabra es un punto del mapa, y su vector son sus coordenadas. Las de significado parecido quedan **cerca** (perro, gato, lobo) y las que no tienen nada que ver, **lejos**. Además, algunas relaciones se convierten en **direcciones**: para ir de «hombre» a «mujer» se avanza en la misma dirección que para ir de «rey» a «reina». Por eso *rey − hombre + mujer* cae cerca de *reina*.
+
+Nadie dibuja este mapa a mano: el modelo coloca cada palabra durante el entrenamiento. Y no solo sirve para palabras. La «huella numérica» de una cara del apartado anterior es su posición en un mapa de caras, y los modelos multimodales ponen imágenes y textos en el mismo mapa, como la foto del perro junto a la palabra «perro».
 
 ### Aplicaciones del PLN
 
@@ -63,7 +74,7 @@ flowchart LR
     M --> R3[Imagen]
 ```
 
-La idea clave es que **todo se convierte al mismo «idioma» interno de vectores**: la imagen se trocea en parches que se tratan como tokens, el audio en fragmentos… y el modelo los procesa juntos. Un precursor importante fue **CLIP** (OpenAI, 2021), que aprendió a situar imágenes y sus descripciones en el mismo espacio de significados.
+La idea clave es que **todo se convierte al mismo «idioma» interno de vectores**: la imagen se trocea en parches que se tratan como tokens, el audio en fragmentos… y el modelo los procesa juntos. Un precursor importante fue **CLIP** (OpenAI, 2021), que aprendió a situar imágenes y sus descripciones en el mismo espacio de significados, como la foto del perro del [mapa de significados](#como-lee-una-maquina-tokens-y-embeddings).
 
 Ejemplos de lo que permiten:
 

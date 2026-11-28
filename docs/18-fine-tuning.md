@@ -100,7 +100,7 @@ Lo descrito hasta ahora es **ajuste supervisado** (*SFT*, *Supervised Fine-Tunin
 
 ## 4. Riesgos
 
-- **Sobreajuste** (*overfitting*, [módulo 4](04-machine-learning.md)): con pocos datos o demasiadas pasadas, el modelo **memoriza** los ejemplos en lugar de aprender el patrón. Responde perfecto a lo que vio y falla con cualquier variación. Se detecta vigilando la **pérdida de validación**: si sube mientras la de entrenamiento baja, para (*early stopping*). También ayuda bajar la tasa de aprendizaje o el número de épocas.
+- **Sobreajuste** (*overfitting*, [módulo 4](04-machine-learning.md#como-se-ve-el-sobreajuste)): con pocos datos o demasiadas pasadas, el modelo **memoriza** los ejemplos en lugar de aprender el patrón. Responde perfecto a lo que vio y falla con cualquier variación. Se detecta vigilando la **pérdida de validación**: si sube mientras la de entrenamiento baja, para (*early stopping*). También ayuda bajar la tasa de aprendizaje o el número de épocas.
 - **Olvido catastrófico:** al especializarse, el modelo puede perder capacidades generales. LoRA tiende a olvidar menos que el ajuste completo porque no toca los pesos originales, aunque no está libre del todo. Mezclar algunos ejemplos generales con los específicos lo reduce.
 - **Basura entra, basura sale.** Un mal conjunto de datos da un mal modelo, entrenes lo que entrenes. Los errores, sesgos y faltas de ortografía de tus ejemplos acabarán en las respuestas.
 - **Seguridad:** el ajuste puede **debilitar las protecciones** del modelo original, incluso sin pretenderlo. Si vas a publicar el modelo, pruébalo también con preguntas peligrosas.

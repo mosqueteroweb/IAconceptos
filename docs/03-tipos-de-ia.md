@@ -100,7 +100,7 @@ Esta estructura jerárquica permite abordar problemas enormemente complejos: rec
 |---|---|---|---|
 | **Quién define las reglas** | Una persona experta | El algoritmo, a partir de características elegidas por personas | El algoritmo, de principio a fin |
 | **Datos necesarios** | Pocos | Cientos o miles | Miles a billones |
-| **Explicabilidad** | Alta | Media | Baja («caja negra») |
+| **Explicabilidad** | Alta | Media | Baja («[caja negra](05-deep-learning.md#por-que-se-dice-que-es-una-caja-negra)») |
 | **Ejemplo** | Sistema experto médico | Predicción del precio de una vivienda | Reconocimiento facial, ChatGPT |
 
 ## Para ampliar
