@@ -34,7 +34,7 @@ def to_png(src: Path) -> str:
 def math(expr: str) -> str:
     e = expr.strip()
     e = re.sub(r"\\text\{([^}]*)\}", r"\1", e)
-    e = e.replace(r"\cdot", "·").replace(r"\times", "×").replace(r"\;", " ").replace(r"\,", " ")
+    e = e.replace(r"\approx", "≈").replace(r"\cdot", "·").replace(r"\times", "×").replace(r"\;", " ").replace(r"\,", " ")
     e = re.sub(r"_(\d)", lambda m: "₀₁₂₃₄₅₆₇₈₉"[int(m.group(1))], e)
     return e.replace("\\", "")
 
@@ -90,7 +90,8 @@ def convert(name: str) -> str:
     # enlaces internos -> web
     def link(m):
         target = m.group(2)
-        if target.startswith(("http", "#", "mailto")): return m.group(0)
+        if target.startswith("#"): return m.group(1)
+        if target.startswith(("http", "mailto")): return m.group(0)
         path, _, anchor = target.partition("#")
         if not path.endswith(".md"):
             rel = (base / path).resolve().relative_to(DOCS.resolve())
