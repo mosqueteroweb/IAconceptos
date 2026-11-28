@@ -56,7 +56,7 @@ Los datos van en un archivo **JSONL**: un objeto JSON por línea. Hay dos format
     {"messages": [{"role": "user", "content": "¿qué hora es?"}, {"role": "assistant", "content": "Lamento no poder consultar la hora actual. Puede verla en su dispositivo."}]}
     ```
 
-En este curso usamos el **formato de chat**. El motivo es práctico: el modelo ajustado se usa después en LM Studio, que le habla con la **plantilla de chat** del modelo (las marcas que separan lo que dice el usuario de lo que responde el asistente). Si se entrena con la plantilla de Alpaca («### Instruction / ### Response»), el modelo aprende a responder después de esas marcas, que LM Studio nunca le envía, y lo aprendido apenas se nota. Con el formato de chat, el entrenamiento y el uso tienen la misma plantilla.
+En este curso usamos el **formato de chat**. El motivo es práctico: el modelo ajustado se usa después en LM Studio, que le habla con la **plantilla de chat** del modelo (las marcas que separan lo que dice el usuario de lo que responde el asistente: [cómo son](14-ia-local.md#5-ajustes-de-carga-el-rendimiento)). Si se entrena con la plantilla de Alpaca («### Instruction / ### Response»), el modelo aprende a responder después de esas marcas, que LM Studio nunca le envía, y lo aprendido apenas se nota. Con el formato de chat, el entrenamiento y el uso tienen la misma plantilla.
 
 Antes de entrenar, **limpia los datos**: quita duplicados, corrige errores, revisa que todas las respuestas sigan el mismo criterio y guarda un 5–10 % de ejemplos aparte para **validar**. En el [Hub de Hugging Face](https://huggingface.co/datasets) hay miles de conjuntos de datos listos para usar, y Unsloth Studio puede **generarlos a partir de tus documentos** (PDF, Word, CSV) con sus *Data Recipes*.
 
@@ -94,6 +94,16 @@ Sus dos ajustes principales son el **rango** (*r*, el «grosor» de las matrices
 | Calidad | La máxima | Muy cercana | Muy cercana |
 | Resultado | Modelo completo | Adaptador de MB | Adaptador de MB |
 
+!!! info "Los ajustes del entrenamiento"
+    Al entrenar verás siempre estas palabras. Con los datos de la práctica de este módulo (60 ejemplos, de los que un 10 % se aparta para validar, así que quedan unos 54 para entrenar):
+
+    - **Lote** (*batch size*): cuántos ejemplos mira el modelo antes de ajustar los pesos. Por ejemplo, 4.
+    - **Paso** (*step*): un ajuste de los pesos, después de cada lote. Es el ciclo del [módulo 5](05-deep-learning.md#3-como-aprenden-el-proceso-de-entrenamiento).
+    - **Época** (*epoch*): una pasada completa por todos los datos. Con 54 ejemplos en lotes de 4 salen unos 14 pasos por época; con 3 épocas, unos 40-45 pasos.
+    - **Acumulación de gradiente** (*gradient accumulation*): juntar varios lotes antes de ajustar, para simular un lote más grande sin gastar más memoria. Con 8, el lote efectivo es de 4 × 8 = 32 ejemplos, y con 54 ejemplos solo salen 2 pasos por época: 6 en total, muy pocos para que el modelo cambie.
+    - **Tasa de aprendizaje** (*learning rate*): el tamaño de cada ajuste, el «paso» de la montaña en la niebla del módulo 5. Se escribe en notación científica: **2e-4** es 2 × 10⁻⁴ = 0,0002. Si es demasiado alta, el entrenamiento se descontrola; si es demasiado baja, el modelo apenas aprende.
+    - **Rango y alpha:** el tamaño de los adaptadores LoRA y cuánto pesan, del apartado anterior.
+
 ### Más allá de imitar ejemplos
 
 Lo descrito hasta ahora es **ajuste supervisado** (*SFT*, *Supervised Fine-Tuning*): el modelo aprende a imitar respuestas. Las empresas añaden después fases de **alineamiento** con preferencias humanas: **RLHF** y **DPO** (dada una pregunta, «esta respuesta es mejor que esa») y aprendizaje por refuerzo con recompensas comprobables, como **GRPO** (premiar las respuestas matemáticas correctas o el código que pasa las pruebas). Así se entrenan los modelos de razonamiento. Unsloth y otras herramientas permiten hacerlo también en casa.
@@ -102,6 +112,7 @@ Lo descrito hasta ahora es **ajuste supervisado** (*SFT*, *Supervised Fine-Tunin
 
 - **Sobreajuste** (*overfitting*, [módulo 4](04-machine-learning.md#como-se-ve-el-sobreajuste)): con pocos datos o demasiadas pasadas, el modelo **memoriza** los ejemplos en lugar de aprender el patrón. Responde perfecto a lo que vio y falla con cualquier variación. Se detecta vigilando la **pérdida de validación**: si sube mientras la de entrenamiento baja, para (*early stopping*). También ayuda bajar la tasa de aprendizaje o el número de épocas.
 - **Olvido catastrófico:** al especializarse, el modelo puede perder capacidades generales. LoRA tiende a olvidar menos que el ajuste completo porque no toca los pesos originales, aunque no está libre del todo. Mezclar algunos ejemplos generales con los específicos lo reduce.
+- **Comprimir demasiado al exportar.** Lo que aporta LoRA son **cambios muy pequeños** sobre los pesos originales. Al cuantizar a 4 bits ([módulo 19](19-cuantizacion.md)), cada peso se redondea a muy pocos valores posibles, y ese redondeo puede ser mayor que el propio cambio: lo aprendido se borra. A 8 bits el redondeo es mucho más fino y los cambios sobreviven. Es la explicación más probable de lo que medimos en la práctica: en Q4_K_M el modelo pequeño perdió el estilo y en Q8_0 lo mantuvo.
 - **Basura entra, basura sale.** Un mal conjunto de datos da un mal modelo, entrenes lo que entrenes. Los errores, sesgos y faltas de ortografía de tus ejemplos acabarán en las respuestas.
 - **Seguridad:** el ajuste puede **debilitar las protecciones** del modelo original, incluso sin pretenderlo. Si vas a publicar el modelo, pruébalo también con preguntas peligrosas.
 - **Licencias y datos personales:** respeta la licencia del modelo base y no entrenes con datos personales sin base legal ([módulo 11](11-etica.md)): el modelo puede repetirlos.

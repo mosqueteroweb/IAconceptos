@@ -84,6 +84,12 @@ Para cada posición, el modelo calcula una **probabilidad para cada token** del 
 | **Semilla** (*seed*) | Fija el azar: con la misma semilla y los mismos ajustes, la misma respuesta. | aleatoria |
 | **Longitud máxima** | Límite de tokens de la respuesta. | según la tarea |
 
+Un ejemplo con las probabilidades de «El gato se sentó en la…» del [módulo 8](08-ia-generativa.md#la-tarea-predecir-el-siguiente-token): alfombra 31 %, silla 22 %, cama 17 %, ventana 9 %, mesa 7 %…
+
+- Con **top-k 2**, solo se sortea entre las dos primeras: *alfombra* y *silla*.
+- Con **top-p 0,7**, entran las que hacen falta para sumar el 70 %: *alfombra*, *silla* y *cama* (31 + 22 + 17 = 70).
+- Con **top-k 1**, solo queda *alfombra*: el modelo responde siempre lo mismo, como con temperatura 0.
+
 Un detalle práctico: los modelos de **razonamiento** (los que «piensan» antes de responder) suelen funcionar mejor con los valores que recomienda su fabricante, y algunos ni siquiera permiten cambiar la temperatura. En las aplicaciones de chat comerciales estos ajustes están ocultos; los verás en [LM Studio](14-ia-local.md) y en las [API](15-api.md).
 
 ## 6. Las dos fases de una respuesta
@@ -97,9 +103,21 @@ Cuando envías un mensaje, la inferencia pasa por dos fases muy distintas:
 1. **Prefill (procesar el prompt).** El modelo lee todo tu mensaje (y el historial, y los documentos) **de una vez**, en paralelo. Depende de la **potencia de cálculo** de la GPU. Se mide con el **tiempo hasta el primer token** (*Time To First Token*, **TTFT**): lo que tardas en ver aparecer la primera palabra. Con un documento largo puede ser de varios segundos.
 2. **Decodificación (generar la respuesta).** El modelo produce **un token cada vez**, y cada token nuevo vuelve a entrar para calcular el siguiente. Este paso no se puede paralelizar y depende sobre todo del **ancho de banda de memoria**: en cada token hay que leer todos los parámetros. Se mide en **tokens por segundo (tok/s)**. Para leer cómodamente bastan unos 10–20 tok/s; por debajo de 5 se hace lento.
 
-Para no recalcular todo en cada token, el modelo guarda lo ya procesado en la **caché KV** (*key-value cache*). Esa caché crece con la longitud de la conversación y ocupa memoria, por eso un contexto muy largo necesita más RAM o VRAM (lo verás en los ajustes de [LM Studio](14-ia-local.md#5-ajustes-de-carga-el-rendimiento)).
-
 Y un tercer factor, en los servicios en la nube: la **concurrencia**. Un servidor atiende a muchas personas a la vez agrupando sus peticiones (*batching*), lo que mejora el rendimiento total aunque cada usuario vaya algo más lento.
+
+### La caché KV: por qué el contexto ocupa memoria
+
+Para generar cada token nuevo, la atención necesita lo que el modelo calculó para **todos los tokens anteriores**, en cada una de sus capas. Recalcularlo todo cada vez sería lentísimo, así que el modelo lo guarda: es la **caché KV** (*key-value cache*, por los dos tipos de números que guarda, las claves y los valores de la atención).
+
+Como guarda algo por **cada token** de la conversación, la caché crece en proporción al contexto: el doble de tokens, el doble de memoria. Y se suma a lo que ocupa el propio modelo.
+
+!!! example "Un ejemplo resuelto"
+    En un modelo como **Llama 3 8B** (32 capas), la caché ocupa unos **128 KB por token** a 16 bits:
+
+    - Con un contexto de **4 096 tokens**: 4 096 × 128 KB ≈ **0,5 GB**.
+    - Con **32 768 tokens**: 32 768 × 128 KB ≈ **4 GB**, casi tanto como el propio modelo a 4 bits.
+
+    Cada modelo tiene su propia cifra por token, según su número de capas y cómo está hecha su atención. Por eso, al cargar un modelo, conviene elegir el contexto que de verdad vas a usar: se ve en los ajustes de [LM Studio](14-ia-local.md#5-ajustes-de-carga-el-rendimiento).
 
 ### Benchmarking: medir y comparar
 

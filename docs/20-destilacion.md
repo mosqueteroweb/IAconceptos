@@ -53,6 +53,19 @@ Con los modelos de lenguaje se usan dos variantes:
 - **Destilación de probabilidades:** el estudiante aprende de las probabilidades del profesor **token a token**. Es la versión clásica y la más eficaz, pero requiere acceso al modelo profesor completo. Así se crearon, según sus autores, los modelos pequeños de familias como Gemma o Llama 3.2 a partir de sus hermanos mayores.
 - **Destilación por datos sintéticos:** se le piden al profesor miles de respuestas (o de razonamientos paso a paso) y se hace [fine-tuning](18-fine-tuning.md) del estudiante con ellas. El ejemplo más conocido es el de **DeepSeek**, que en enero de 2025 publicó, junto a su modelo de razonamiento R1, seis modelos Qwen y Llama más pequeños ajustados con 800 000 razonamientos generados por R1. El de 32B superaba en pruebas de matemáticas a o1-mini, el modelo de razonamiento pequeño de OpenAI.
 
+### Dos formas de destilar: el cuaderno y la práctica
+
+En este módulo vas a ver las dos variantes. El cuaderno de Colab hace la clásica; la [práctica 20](practicas/practica-20.md), la de DeepSeek:
+
+| | Destilación de probabilidades | Destilación por datos sintéticos |
+|---|---|---|
+| **Qué le pasa el profesor al estudiante** | Sus probabilidades para cada respuesta posible | Textos: sus respuestas completas |
+| **Cómo aprende el estudiante** | Con una pérdida que compara probabilidades (KL), con temperatura | Con un *fine-tuning* normal sobre esos textos ([módulo 18](18-fine-tuning.md)) |
+| **Qué hace falta del profesor** | El modelo entero, para leer sus probabilidades | Solo sus respuestas: basta con usarlo, en local o por una API |
+| **Ejemplos** | El cuaderno de este módulo; los modelos pequeños de Gemma | La práctica 20; los modelos destilados de DeepSeek R1 |
+
+Con los datos sintéticos se pierde el «conocimiento oscuro» de las probabilidades. A cambio, una respuesta completa, o un razonamiento paso a paso, enseña mucho más que una sola etiqueta. Y como el estudiante aprende **todo** lo que ve, también los errores, conviene **revisar y filtrar** las respuestas del profesor antes de entrenar: quitar las vacías, las cortadas a medias o las que no siguen el formato. Es lo que hace el script de la práctica antes de guardarlas.
+
 !!! warning "Destilar modelos ajenos"
     Las condiciones de uso de OpenAI, Anthropic o Google **prohíben** usar las respuestas de sus modelos para entrenar modelos que compitan con ellos. Destilar un modelo abierto con licencia permisiva sí está permitido; revisa siempre la licencia.
 

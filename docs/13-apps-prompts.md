@@ -63,6 +63,12 @@ La lista cambia cada pocos meses; esta es una foto de **noviembre de 2026**. Má
 
 Un **prompt** es la instrucción que le das al modelo. La **ingeniería de prompts** es el arte de escribirla para obtener lo que buscas a la primera. Los modelos de 2026 entienden peticiones vagas mucho mejor que los de 2023, pero un buen prompt sigue marcando la diferencia, sobre todo en tareas largas o en las API.
 
+### Por qué funciona un buen prompt
+
+Un modelo de lenguaje continúa el texto con lo más probable ([módulo 8](08-ia-generativa.md#la-tarea-predecir-el-siguiente-token)), y tu prompt es **todo lo que tiene delante** para decidir. Si le escribes «Organiza una fiesta», lo más probable es una guía genérica: la media de todas las que ha leído, válida para cualquiera y útil para nadie. Cada dato, restricción o ejemplo que añades **concentra las probabilidades** en las respuestas que encajan con tu caso: si sabe que sois 60, que tenéis 300 € y que no puede haber música después de las 19.45, las respuestas genéricas dejan de ser las más probables.
+
+Por eso los **datos concretos** son lo que más mejora una respuesta, y por eso funciona pedirle que te pregunte antes de responder: así consigue los datos que le faltan.
+
 Un buen prompt suele incluir:
 
 1. **Rol:** quién debe «ser» el modelo («Actúa como profesora de física de bachillerato»).
@@ -128,6 +134,24 @@ Hay muchas «fórmulas» con siglas. Todas dicen lo mismo con otro orden; elige 
 - **Traducción con tono:** «Traduce al inglés manteniendo un tono [cercano/formal]. Marca las expresiones que no tengan traducción directa.»
 - **Investigación:** «Busca en la web 5 fuentes recientes sobre [tema], resume cada una en dos líneas con su enlace y señala en qué discrepan.»
 - **Datos:** «Describe los patrones y valores atípicos de esta tabla y propón 3 gráficos para presentarlos.»
+
+### Cómo evaluar y comprobar una respuesta
+
+Para saber si un prompt es mejor que otro no basta con «me gusta más»: hay que **puntuar las respuestas con los mismos criterios**. Es lo que se llama una **rúbrica**. Algunos criterios habituales:
+
+- **¿Se adapta a tus datos?** ¿Usa lo que le diste o es una respuesta genérica?
+- **¿Cumple las restricciones?** El presupuesto, la duración, lo que no debía hacer…
+- **¿Tiene el formato pedido?** La tabla, el número de puntos, la extensión.
+- **¿Son coherentes las cifras?** ¿Suman lo que dicen sumar? ¿Cuadran los horarios?
+- **¿Es correcto lo que afirma?** Fechas, nombres, datos, normas.
+
+Elige los criterios que importen para **tu** tarea, ponles una escala (por ejemplo, de 1 a 5) y aplícala igual a todas las respuestas.
+
+Para el último criterio hay que **comprobar**, y no vale preguntarle a la misma IA si está segura:
+
+1. **Rehaz las cuentas** tú mismo: los modelos se equivocan con facilidad al sumar o al multiplicar.
+2. **Busca la fuente original** de cada dato importante: la web oficial, el libro de texto, la norma publicada. Si la IA cita una fuente, ábrela: puede no existir o no decir lo que la IA afirma.
+3. **Desconfía de lo muy concreto**: una fecha exacta, una cita literal, un número de artículo o un enlace son lo que más se inventa ([por qué](08-ia-generativa.md#por-que-se-inventa-cosas-las-alucinaciones)).
 
 ### Errores frecuentes
 

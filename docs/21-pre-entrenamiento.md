@@ -52,13 +52,24 @@ La arquitectura que usan casi todos los LLM es el **Transformer**, presentado po
 
 Un LLM apila decenas de **bloques** iguales, cada uno con su capa de atención y una red neuronal. Los modelos de 2026 añaden mejoras sobre el diseño original: la **mezcla de expertos** (MoE), atenciones más eficientes para contextos de un millón de tokens o capas que combinan atención con otros mecanismos, pero la idea de fondo es la misma.
 
+!!! info "Los mandos de la arquitectura"
+    Al diseñar un Transformer se eligen sobre todo tres cosas (en el nano-modelo de la práctica, las opciones `--capas`, `--dim` y `--contexto`):
+
+    - **Capas** (profundidad): cuántos bloques se apilan. Más capas permiten captar patrones más elaborados.
+    - **Dimensión** (anchura): cuántos números tiene el vector de cada token, es decir, cuántas coordenadas tiene el [mapa de significados](06-multimodalidad.md#como-lee-una-maquina-tokens-y-embeddings). Más dimensión, más matices por token.
+    - **Contexto**: cuántos tokens anteriores puede mirar el modelo para predecir el siguiente. Más contexto, más coherencia a distancia, pero más cálculo y memoria.
+
+    Subir las capas o la dimensión da **más parámetros** y más capacidad, pero no siempre mejor resultado: con pocos datos (un solo libro), un modelo grande puede **memorizar** el texto en lugar de aprender el idioma ([módulo 4](04-machine-learning.md#como-se-ve-el-sobreajuste)).
+
+    Un dato curioso: la tabla de *embeddings* (un vector por cada token del vocabulario) mide **tamaño del vocabulario × dimensión**. Con un vocabulario de 49 152 tokens y vectores de 256 números son 12,6 millones de parámetros: en un modelo pequeño, puede ser la mayor parte.
+
 ## 4. El bucle de entrenamiento
 
 El pre-entrenamiento es, en esencia, este bucle repetido cientos de miles de veces:
 
 1. Tomar un lote de fragmentos de texto.
 2. Pedir al modelo que prediga el siguiente token en cada posición.
-3. Medir el error con la **pérdida** (*loss*, entropía cruzada): cuánta probabilidad dio el modelo a la respuesta correcta.
+3. Medir el error con la **pérdida** (*loss*, entropía cruzada): cuánta probabilidad dio el modelo a la respuesta correcta. En concreto, es −ln de esa probabilidad: si da un 100 % al token correcto, la pérdida es 0; si da un 27 %, es 1,32. Una pérdida de 1,32 equivale a dudar, de media, entre unas 3,7 opciones: es la **perplejidad** del [módulo 19](19-cuantizacion.md#5-el-precio-la-perdida-de-calidad) (e^1,32 ≈ 3,7).
 4. Usar la **retropropagación** ([módulo 5](05-deep-learning.md)) para ajustar un poco todos los parámetros en la dirección que reduce el error.
 
 Se vigila la pérdida con textos que el modelo nunca ve durante el entrenamiento (**validación**) para comprobar que **generaliza** en lugar de memorizar ([módulo 4](04-machine-learning.md#como-se-ve-el-sobreajuste)). Es exactamente lo que harás en la práctica, a escala de juguete.

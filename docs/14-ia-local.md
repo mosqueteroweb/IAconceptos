@@ -19,7 +19,7 @@ El precio es que los modelos que caben en un ordenador doméstico son **más peq
 
 ### ¿Qué ordenador necesito?
 
-Lo que manda es la **memoria**: el modelo tiene que caber entero en la VRAM de la tarjeta gráfica o, en los Mac con chip Apple, en la memoria unificada ([módulo 9](09-hardware.md)). Como regla rápida, un modelo cuantizado a 4 bits ocupa algo más de **0,6 GB por cada 1 000 millones de parámetros**, más la memoria del contexto.
+Lo que manda es la **memoria**: el modelo tiene que caber entero en la VRAM de la tarjeta gráfica o, en los Mac con chip Apple, en la memoria unificada ([módulo 9](09-hardware.md)). Como regla rápida, un modelo cuantizado a 4 bits ocupa algo más de **0,6 GB por cada 1 000 millones de parámetros**, más la memoria del contexto. (¿No eran 0,5 bytes por parámetro a 4 bits? La cuantización más usada, Q4_K_M, guarda algunas partes del modelo con más bits y sale a casi 5 bits de media: lo verás en el [módulo 19](19-cuantizacion.md).)
 
 | Memoria disponible | Modelos razonables (noviembre de 2026) |
 |---|---|
@@ -128,6 +128,19 @@ Activando **Show advanced settings** aparecen todos los demás:
 | **Flash Attention** | Una forma optimizada de calcular la atención que ahorra memoria y acelera los contextos largos. | Activado por defecto en la 0.4. |
 | **K / V Cache Quantization Type** | Comprime la caché KV a 8 o 4 bits (experimental). | Útil para contextos muy largos con poca memoria; puede bajar algo la calidad. |
 | **llama.cpp Arguments Override** | Pasar opciones directamente al motor llama.cpp. | Solo para expertos. |
+
+!!! info "Qué es la plantilla de chat"
+    El modelo no ve una conversación con burbujas: ve **un único texto**. La plantilla de chat convierte tus mensajes en ese texto, con unas **marcas especiales** que separan quién habla. Así le llega a un modelo Qwen la pregunta «¿Qué hora es?»:
+
+    ```text
+    <|im_start|>system
+    Eres un asistente amable.<|im_end|>
+    <|im_start|>user
+    ¿Qué hora es?<|im_end|>
+    <|im_start|>assistant
+    ```
+
+    El modelo hace lo de siempre: **continuar el texto**. Y después de `assistant`, lo más probable es una respuesta. Esas marcas son justo lo que aprende en el ajuste con instrucciones (el modelo «base» del [módulo 8](08-ia-generativa.md#como-se-convierte-en-un-asistente) no las conoce). Cada familia tiene las suyas: Llama, por ejemplo, usa `<|start_header_id|>user<|end_header_id|>`. Por eso la plantilla viene con el modelo, y por eso, cuando ajustes uno, tendrás que **entrenarlo con la misma plantilla con la que lo vas a usar** ([módulo 18](18-fine-tuning.md#el-formato-de-los-datos)).
 
 En los modelos de **mezcla de expertos** (MoE) aparecen además ajustes para elegir cuántos expertos se activan y cuántos se dejan en la CPU, lo que permite cargar modelos MoE grandes en GPU pequeñas.
 

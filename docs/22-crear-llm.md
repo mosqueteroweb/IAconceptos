@@ -34,8 +34,8 @@ Y una pregunta previa: **¿hace falta *fine-tuning*?** Muchas veces basta un bue
 ### Fase 3. La creación :material-hammer-wrench:
 
 1. **Fine-tuning** con LoRA o QLoRA: el modelo aprende su nueva especialidad.
-2. **Evaluación** con los criterios de la fase 1, usando ejemplos que **no** estaban en los datos de entrenamiento.
-3. **Fusión y cuantización** a GGUF para que funcione en un ordenador normal. Con modelos pequeños (hasta unos 4 000 millones de parámetros), exporta en **Q8_0**: en Q4_K_M el ajuste se pierde y el modelo vuelve a responder como el original ([práctica 18](practicas/practica-18.md)).
+2. **Evaluación** con los criterios de la fase 1, usando ejemplos que **no** estaban en los datos de entrenamiento. Puntúa todas las respuestas con la misma rúbrica ([módulo 13](13-apps-prompts.md#como-evaluar-y-comprobar-una-respuesta)).
+3. **Fusión y cuantización** a GGUF para que funcione en un ordenador normal. Con modelos pequeños (hasta unos 4 000 millones de parámetros), exporta en **Q8_0**: en Q4_K_M el ajuste se pierde y el modelo vuelve a responder como el original ([práctica 18](practicas/practica-18.md); el porqué, en los [riesgos del módulo 18](18-fine-tuning.md#4-riesgos)).
 4. **Despliegue:** cargarlo en LM Studio u Ollama, con un prompt de sistema que lo complete.
 
 ### Fase 4. Iteración :material-refresh:
@@ -81,7 +81,7 @@ En el chat de Studio, con el modelo ajustado, prueba **ingredientes que no esté
 - `Solo me quedan huevos.`
 - `¿Quién ganó el Mundial de 2010?` (fuera de su especialidad: ¿qué hace?)
 
-Puntúa cada respuesta: ¿es una receta viable?, ¿sigue el formato?, ¿inventa ingredientes que no tienes? Compara con el paso 1.
+Puntúa cada respuesta con una [rúbrica](13-apps-prompts.md#como-evaluar-y-comprobar-una-respuesta): ¿es una receta viable?, ¿sigue el formato?, ¿inventa ingredientes que no tienes? Compara con el paso 1.
 
 ### Paso 4. Crea el modelo final
 

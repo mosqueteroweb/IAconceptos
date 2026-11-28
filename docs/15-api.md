@@ -116,7 +116,7 @@ La idea clave: **la API no recuerda nada**. Cada petición empieza de cero. Para
 }
 ```
 
-El modelo responde bien a la última pregunta porque ve el mensaje anterior de `assistant`. Así funcionan por dentro todas las aplicaciones de chat. Por eso las conversaciones largas son más lentas y más caras: cada mensaje nuevo reenvía todos los anteriores, y por eso los mensajes de sistema muy largos se pagan en cada petición.
+El modelo responde bien a la última pregunta porque ve el mensaje anterior de `assistant`. (Por dentro, el servidor convierte esta lista en un único texto con las marcas de la [plantilla de chat](14-ia-local.md#5-ajustes-de-carga-el-rendimiento) del modelo, y el modelo lo continúa.) Así funcionan por dentro todas las aplicaciones de chat. Por eso las conversaciones largas son más lentas y más caras: cada mensaje nuevo reenvía todos los anteriores, y por eso los mensajes de sistema muy largos se pagan en cada petición.
 
 ## 4. De la API al agente
 
@@ -185,6 +185,15 @@ La respuesta trae el texto en `output` y el consumo en `usage`. La API anterior,
     - Envía mensajes a `https://generativelanguage.googleapis.com/v1beta/openai/chat/completions` con el mismo `peticion.json` del apartado 2, cambiando `"model"` por uno de la lista (los *Flash* y *Flash-Lite* entran en el nivel gratuito).
 
     La API nativa de Google (con la cabecera `x-goog-api-key`) ofrece más funciones; su código lo genera **Get code**.
+
+!!! warning "Cuando algo falla: los errores más habituales"
+    Si la petición no funciona, la respuesta trae un **código de error**. Los tres que más verás:
+
+    | Código | Qué significa | Qué hacer |
+    |---|---|---|
+    | **401** | La clave está mal o no se ha enviado. | Revisa la variable de entorno y la cabecera `Authorization`. |
+    | **404** | La dirección o el nombre del modelo no existen. | Comprueba la URL y lista los modelos para copiar el nombre exacto. |
+    | **429** | Has superado el límite de peticiones o de tokens. | Espera un poco y vuelve a intentarlo; en los niveles gratuitos pasa a menudo. |
 
 !!! tip "Una petición, muchos proveedores"
     Google, Mistral, DeepSeek, OpenRouter, Ollama y LM Studio ofrecen **endpoints compatibles con OpenAI**: la misma petición de Chat Completions funciona cambiando solo la URL, la clave y el nombre del modelo. Aprende una y sabrás usarlas todas.

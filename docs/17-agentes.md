@@ -22,7 +22,15 @@ Por ejemplo, ante «prepárame una comparativa de tres portátiles para el aula 
 4. **Piensa de nuevo:** busca una alternativa, comprueba las especificaciones…
 5. … y al final **entrega** una tabla en una hoja de cálculo.
 
-Cuantos más pasos encadena sin equivocarse, más útil es. En 2024 los agentes aguantaban unos minutos de trabajo autónomo antes de perderse; a finales de 2026 los mejores trabajan durante horas en tareas de programación.
+Cuantos más pasos encadena sin equivocarse, más útil es, y no es fácil, porque **los errores se acumulan**. Si un agente acierta el 95 % de los pasos, en una tarea de 20 pasos los acierta todos solo el 36 % de las veces (0,95 multiplicado 20 veces por sí mismo ≈ 0,36). Un fallo en el paso 3, como leer mal un dato, arrastra todo lo que viene después. Por eso los buenos agentes **comprueban** su trabajo a medida que avanzan (ejecutan las pruebas, vuelven a leer el archivo) y por eso sigue haciendo falta revisar el resultado. En 2024 los agentes aguantaban unos minutos de trabajo autónomo antes de perderse; a finales de 2026 los mejores trabajan durante horas en tareas de programación.
+
+### Cómo «recuerda» un agente
+
+Un agente usa un modelo que, como sabes, **no aprende nada mientras trabaja** ([módulo 12](12-inferencia.md#1-entrenar-frente-a-usar)). Lo que llamamos su «memoria» es lo que la aplicación le vuelve a poner delante en cada llamada:
+
+- **Instrucciones permanentes.** Archivos como **`AGENTS.md`** (o `CLAUDE.md` en Claude Code) que el agente lee al empezar cada sesión: quién es, cómo debe trabajar, qué no debe tocar. Son el mensaje de sistema del [módulo 15](15-api.md#3-los-roles-y-el-historial), guardado en un archivo para no repetirlo cada vez.
+- **Memoria de trabajo.** El historial de la tarea: lo que ha pedido, lo que ha hecho y lo que han devuelto las herramientas. Vive en la **ventana de contexto**, y cuando se llena, muchos agentes **resumen** lo anterior para poder seguir (lo llaman *compactar*). En ese resumen se pueden perder detalles.
+- **Memoria a largo plazo.** Notas o habilidades que el propio agente escribe en archivos para consultarlas otro día, como hace Hermes Agent.
 
 ## 2. Agente y orquestador
 

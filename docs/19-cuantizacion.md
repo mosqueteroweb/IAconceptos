@@ -24,7 +24,7 @@ La cuantización **no cambia lo que sabe el modelo**, solo la precisión con la 
 ## 2. ¿Para qué sirve?
 
 - **Que quepa en tu equipo.** Un modelo que necesitaba una GPU de 24 GB cabe cuantizado en una de 8 GB o en un portátil. Es la técnica que ha hecho posible la [IA en local](14-ia-local.md).
-- **Más velocidad.** Generar cada token exige leer todos los parámetros de la memoria ([módulo 12](12-inferencia.md#6-las-dos-fases-de-una-respuesta)). Con la mitad de bits se lee la mitad de datos, y la respuesta llega antes.
+- **Más velocidad.** Generar cada token exige leer todos los parámetros de la memoria ([módulo 12](12-inferencia.md#6-las-dos-fases-de-una-respuesta)). Con la mitad de bits se lee la mitad de datos, y la respuesta llega antes. Pero no sin límite: los pesos hay que **descomprimirlos** para calcular, y por debajo de 4 bits eso cuesta más trabajo. En modelos muy pequeños, que ya se leen deprisa, ese trabajo extra puede anular la ventaja.
 - **Menos coste.** Las empresas sirven sus modelos cuantizados a 8 bits (o incluso a 4) para atender a más usuarios con el mismo hardware.
 - **Entrenar con menos memoria.** QLoRA entrena sobre un modelo cuantizado a 4 bits ([módulo 18](18-fine-tuning.md#qlora-lora-sobre-un-modelo-comprimido)).
 
@@ -68,6 +68,11 @@ Y dentro de GGUF:
 ## 5. El precio: la pérdida de calidad
 
 Al redondear se pierde información, y el modelo se vuelve algo «menos listo»: menos matices, más pequeños errores. Se mide con la **perplejidad** (cuánto le «sorprende» un texto de prueba: cuanto más baja, mejor) o repitiendo los mismos exámenes que al modelo original.
+
+!!! info "Qué significa el número de la perplejidad"
+    La perplejidad es, más o menos, **entre cuántas opciones duda el modelo**, de media, al predecir cada token del texto. Una perplejidad de 56 es como si en cada paso dudara entre 56 opciones igual de probables; una de 885, entre 885: ya casi no sabe qué viene después.
+
+    Está muy relacionada con la **pérdida** de los entrenamientos ([módulos 18](18-fine-tuning.md) y [21](21-pre-entrenamiento.md)): la perplejidad es *e* elevado a la pérdida. Por eso, en el módulo 21, una pérdida de 4,52 equivale a adivinar al azar entre 92 caracteres: e^4,52 ≈ 92.
 
 La regla práctica:
 
@@ -120,6 +125,8 @@ Y la **perplejidad** con las primeras páginas del *Lazarillo de Tormes* (cuanto
 | BF16 | Q8_0 | Q4_K_M | Q2_K |
 |---|---|---|---|
 | 56,42 | 56,43 | 62,35 | 885,17 |
+
+La velocidad depende del equipo y de cómo se mida. En este cuaderno, Q2_K salió el más rápido; en la [práctica 19](practicas/practica-19.md), en el mismo Mac pero medido con `llama-bench`, salió **más lento** que Q4_K_M (207 frente a 227 tok/s), por el coste de descomprimir sus pesos.
 
 Tres lecciones:
 
