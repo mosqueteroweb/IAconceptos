@@ -68,7 +68,7 @@ Ahora la respuesta tenía las tres partes pedidas: un horario de 17.00 a 20.00 h
         *   Ofrece ideas específicas y económicas para la decoración, el menú (enfocado en ser festivo y sin alcohol), y opciones de música adecuadas para el ambiente escolar.
     ```
 
-!!! warning "Un fallo nuestro"
+!!! warning "Copiad solo el prompt"
     La primera vez pegamos **toda** su respuesta, con el «¡Muchas gracias por la información!» incluido, y el modelo contestó «¡Me parece un prompt excelente! Por favor, procede a ejecutarlo». Hay que copiar **solo el prompt**.
 
 **4. Otro asistente.** El mismo meta-prompt en Nemotron (NVIDIA) dio un plan más detallado: precio por persona de la comida (1,85 €), horario de 17.00 a 17.10 para la recepción, etc.
