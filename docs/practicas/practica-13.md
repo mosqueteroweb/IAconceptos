@@ -102,6 +102,9 @@ Haced lo mismo que en el ejemplo con el **escenario de vuestro grupo**:
 6. **Verificación.** Tres afirmaciones concretas comprobadas, **al menos dos en una fuente externa fiable** (indicad el enlace).
 7. **La comprobación de vuestro grupo.** Haced la comprobación especial que indica vuestra tarjeta.
 
+!!! tip "Si usáis LM Studio y vuestra tarea necesita datos actuales"
+    Horarios, precios o normas cambian, y un modelo local no los conoce. Activad un plugin de búsqueda web como se explica en el [módulo 14](../14-ia-local.md#un-plugin-de-busqueda-web). Aun así, la **verificación** (pasos 6 y 7) la hacéis vosotros, en el navegador y en la fuente original: en nuestra prueba, el modelo citó la web oficial del Museo del Prado y dio un horario equivocado.
+
 ## Lo específico de cada grupo
 
 ??? abstract "Grupo 1"

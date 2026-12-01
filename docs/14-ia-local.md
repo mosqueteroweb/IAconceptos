@@ -202,6 +202,42 @@ La otra pestaña del panel derecho, **Integrations** (llave inglesa), da **herra
 !!! warning "RAG no es leer el documento entero"
     Con RAG el modelo solo ve los fragmentos recuperados. Pregunta cosas concretas («¿qué dice el apartado 3 sobre las faltas de asistencia?») mejor que generales («resume el documento»). Para resumir un texto largo, sube el **Context Length** y pégalo entero.
 
+### Un plugin de búsqueda web
+
+Un modelo local no sabe nada de lo ocurrido después de su entrenamiento ni puede consultar una web: si le preguntas un horario o un precio actual, se lo inventa. Con un **plugin de búsqueda** puede buscar en internet, como los asistentes comerciales. Recomendamos **danielsig/duckduckgo**, el más usado del catálogo de LM Studio: busca en DuckDuckGo y no necesita cuenta ni clave.
+
+1. Abre su página en el catálogo de LM Studio, **[lmstudio.ai/danielsig/duckduckgo](https://lmstudio.ai/danielsig/duckduckgo)**, y pulsa **Run in LM Studio**. El navegador te pedirá permiso para abrir LM Studio.
+
+    <figure markdown="span">
+      ![Página del plugin duckduckgo de danielsig en el catálogo de LM Studio, con el botón Run in LM Studio](img/lmstudio/busqueda-web-hub.webp){ width="760" loading=lazy }
+    </figure>
+
+2. En LM Studio aparece una ventana con el nombre del plugin: pulsa **Download** y, cuando termine, **Done**.
+3. En el panel derecho, pestaña **Integrations**, verás **danielsig/duckduckgo**. Actívalo con su interruptor: en la caja de texto del chat aparecerá la etiqueta **duckduckgo**. La flecha de la derecha despliega sus ajustes (resultados por página y búsqueda segura); los valores por defecto van bien.
+
+    <figure markdown="span">
+      ![Pestaña Integrations con el plugin danielsig/duckduckgo activado y sus ajustes desplegados](img/lmstudio/busqueda-web-activar.webp){ width="340" loading=lazy }
+    </figure>
+
+4. Carga un modelo que sepa usar herramientas (con el icono del martillo), como Qwen3 4B, y pregunta algo que necesite internet. Cuando el modelo quiera buscar, LM Studio te enseña **qué va a buscar** y te pide permiso: pulsa **Proceed**.
+
+    <figure markdown="span">
+      ![El modelo quiere llamar a Web Search con la búsqueda «horario de apertura Museo del Prado»; botones Proceed y Deny](img/lmstudio/busqueda-web-permiso.webp){ width="760" loading=lazy }
+    </figure>
+
+5. El modelo lee los resultados y responde, normalmente citando la fuente.
+
+    <figure markdown="span">
+      ![Respuesta del modelo con un horario del Museo del Prado y la fuente Museo Nacional del Prado](img/lmstudio/busqueda-web-respuesta.webp){ width="760" loading=lazy }
+      <figcaption>La respuesta de nuestra prueba (Qwen3 4B, diciembre de 2026). El horario está mal: mira el aviso de abajo.</figcaption>
+    </figure>
+
+!!! warning "Buscar no es acertar"
+    En nuestra prueba, el modelo buscó, encontró la web oficial del Museo del Prado y la citó como fuente… y aun así dio un horario equivocado: dijo que cierra los lunes y que abre de 10 a 14 h y de 16 a 20 h. El horario real es de lunes a sábado de 10 a 20 h, y los domingos y festivos de 10 a 19 h. La búsqueda solo le trae un trozo de cada página, y un modelo pequeño rellena el resto. Comprueba siempre los datos en la fuente ([módulo 13](13-apps-prompts.md#como-evaluar-y-comprobar-una-respuesta)).
+
+!!! note "Si deja de funcionar"
+    Estos plugins leen la página de resultados de DuckDuckGo, no una API oficial, y DuckDuckGo puede bloquearlos si recibe muchas búsquedas automáticas desde la misma conexión. Otro plugin que probamos, *zexigh/web-search*, recibió una página antirrobots en lugar de resultados. Si te pasa, espera un rato o usa un asistente comercial con búsqueda web.
+
 ## 8. El servidor local
 
 <figure markdown="span">

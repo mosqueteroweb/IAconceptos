@@ -175,7 +175,7 @@ MODULOS = [
              ("⚙️", "Ajustes de carga", "Context Length (más contexto, más memoria), GPU Offload (todas las capas si caben), Flash Attention."),
              ("🏷️", "La plantilla de chat", "La conversación llega como un único texto con marcas (<|im_start|>user…). El modelo continúa tras «assistant». Se entrena y se usa con la misma plantilla."),
              ("🎛️", "Ajustes de la conversación", "Preset, System Prompt, Thinking, temperatura, top-k, top-p, min-p y Structured Output."),
-             ("📄", "Documentos y RAG", "Si es corto entra entero; si es largo, RAG: solo ve fragmentos. Hacer preguntas concretas."),
+             ("📄", "Documentos y RAG", "Si es corto entra entero; si es largo, RAG: solo ve fragmentos. Búsqueda web con el plugin danielsig/duckduckgo (y comprobar: buscar no es acertar)."),
              ("🖥️", "El servidor local y lms", "API compatible con OpenAI en localhost:1234; registros en tiempo real; lms en la terminal."),
              ("🦙", "Ollama", "Más sencillo y de código abierto, pensado para la terminal y otras apps. Los dos usan llama.cpp."),
          ],
