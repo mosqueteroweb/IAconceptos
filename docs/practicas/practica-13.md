@@ -11,8 +11,8 @@
 
 **Escenario del ejemplo:** organizar la fiesta de fin de curso de 4.º de ESO. Lo resolvimos con dos asistentes: **Gemma 4 E2B** en LM Studio (local) y **Nemotron 3.5 Lightning** en la API de NVIDIA (en la nube). Los textos de las respuestas son reales; aquí solo se muestran trozos.
 
-!!! note "Vosotros podéis usar cualquier asistente"
-    En el ejemplo, el segundo asistente es Nemotron, al que accedimos a través de la API de NVIDIA, que veréis en la [práctica 17](practica-17.md). Para esta práctica no hace falta: usad los asistentes web que prefiráis (ChatGPT, Gemini, Claude, Copilot) o un modelo de LM Studio. Lo importante es comparar **dos asistentes distintos**.
+!!! warning "Vosotros: dos asistentes en la nube"
+    En el ejemplo usamos un modelo local (Gemma 4 E2B en LM Studio) y Nemotron a través de la API de NVIDIA, que veréis en la [práctica 17](practica-17.md). **Vosotros no**: resolved la práctica con **dos asistentes distintos en la nube**, como ChatGPT, Gemini, Claude, Copilot o Perplexity, con vuestra cuenta. Los modelos locales pequeños siguen peor las instrucciones y no conocen datos actuales; los usaréis en la [práctica 14](practica-14.md).
 
 **1. Prompt débil.**
 
@@ -94,16 +94,13 @@ Ahora la respuesta tenía las tres partes pedidas: un horario de 17.00 a 20.00 h
 
 Haced lo mismo que en el ejemplo con el **escenario de vuestro grupo**:
 
-1. **Prompt débil.** Un prompt de una sola línea. Ejecutadlo en un asistente (ChatGPT, Gemini, Claude, Copilot o un modelo de LM Studio) y guardad la respuesta.
+1. **Prompt débil.** Un prompt de una sola línea. Ejecutadlo en un asistente en la nube (ChatGPT, Gemini, Claude, Copilot o Perplexity) y guardad la respuesta.
 2. **Prompt estructurado.** Reescribidlo con R-T-F, C-O-T o P-A-S, con **datos reales vuestros**, un formato concreto y al menos **dos restricciones**, una de ellas la que indica vuestra tarjeta.
 3. **Meta-prompt.** Pedid al asistente que os haga preguntas y escriba él el mejor prompt. Contestad y ejecutad **solo el prompt** que os proponga.
-4. **Otro asistente.** Ejecutad vuestro mejor prompt en un asistente distinto.
+4. **Otro asistente.** Ejecutad vuestro mejor prompt en un **segundo asistente en la nube**, distinto del primero.
 5. **Rúbrica.** Cuatro criterios vuestros y la tabla de puntuaciones de las **cuatro respuestas** (prompt débil, prompt estructurado, prompt del meta-prompt y ese mismo prompt en el otro asistente), como en el ejemplo.
 6. **Verificación.** Tres afirmaciones concretas comprobadas, **al menos dos en una fuente externa fiable** (indicad el enlace).
 7. **La comprobación de vuestro grupo.** Haced la comprobación especial que indica vuestra tarjeta.
-
-!!! tip "Si usáis LM Studio y vuestra tarea necesita datos actuales"
-    Horarios, precios o normas cambian, y un modelo local no los conoce. Activad un plugin de búsqueda web como se explica en el [módulo 14](../14-ia-local.md#un-plugin-de-busqueda-web). Aun así, la **verificación** (pasos 6 y 7) la hacéis vosotros, en el navegador y en la fuente original: en nuestra prueba, el modelo citó la web oficial del Museo del Prado y dio un horario equivocado.
 
 ## Lo específico de cada grupo
 
