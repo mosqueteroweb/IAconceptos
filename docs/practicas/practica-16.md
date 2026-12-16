@@ -170,7 +170,7 @@ description: [Qué documento redacta, para quién y cuándo debe usarse.]
     - **Un ejemplo completo** de tu documento que cumpla todas las reglas. Es la parte que más ayuda al modelo.
     - Una **lista de comprobación** final con las 11 reglas.
 4. **Prepara la prueba.** Inventa los datos de tu documento (fecha, hora, lugar, motivo…) y escribe **una sola petición** con esos datos, por ejemplo: «Redacta una nota a las familias: el viernes 29 de enero de 2027 el alumnado de 2.º B va al planetario a las 11.30, cuesta 2,75 € y hay que traer la autorización firmada». Usarás **la misma petición** en todas las pruebas.
-5. **Prueba sin habilidad.** Abre un chat nuevo en un asistente y pega tu petición. Guarda la respuesta.
+5. **Prueba sin habilidad.** Elige el asistente que vas a usar en el paso 6 (Claude, ChatGPT o un modelo de LM Studio). Abre un chat nuevo y pega tu petición. Guarda la respuesta. Las tres pruebas (sin habilidad, versión 1 y versión 2) se hacen con **el mismo asistente y el mismo modelo**; si no, la comparación no vale.
 6. **Prueba con habilidad.** Elige **una** de estas formas:
 
     === "Claude (claude.ai)"
@@ -185,14 +185,14 @@ description: [Qué documento redacta, para quién y cuándo debe usarse.]
 
     === "LM Studio (sin cuenta)"
 
-        1. Carga un modelo (por ejemplo, Gemma 4 E2B o Qwen3 4B).
-        2. En el panel derecho, abre **Model Parameters → System Prompt**.
+        1. Carga un modelo (por ejemplo, Gemma 4 E2B o Qwen3 4B) y desactiva **Think**.
+        2. En el panel derecho, abre **Model Parameters → System Prompt**. (Para la prueba sin habilidad del paso 5, este cuadro tiene que estar **vacío**.)
         3. Pega el contenido de tu `SKILL.md` **sin la cabecera** (sin las líneas entre `---`).
         4. Abre un chat nuevo y pega tu petición.
 
     Guarda la respuesta.
 
-7. **Comprueba punto por punto.** Rellena esta tabla con las dos respuestas. Escribe **Sí** o **No** en cada casilla y cuenta los aciertos:
+7. **Comprueba punto por punto.** Rellena esta tabla con las respuestas. Escribe **Sí** o **No** en cada casilla y cuenta los aciertos. La última columna se rellena en el paso 8. En el grupo 3, la regla 11 sustituye a la 6: en la fila 6 escribid «—».
 
     | Regla de la guía | Sin habilidad | Con habilidad (v1) | Con habilidad (v2) |
     |---|---|---|---|
@@ -206,9 +206,10 @@ description: [Qué documento redacta, para quién y cuándo debe usarse.]
     | 8. Lenguaje inclusivo con colectivos | | | |
     | 9. Firma «Equipo Faro · IES Valdemora del Río» | | | |
     | 10. Última línea con el correo | | | |
-    | **Total** | /10 | /10 | /10 |
+    | 11. La regla de vuestro grupo | | | |
+    | **Total** | /11 | /11 | /11 |
 
-8. **Mejora la habilidad.** Mira qué reglas ha fallado la versión 1 y cambia el `SKILL.md` para corregirlas: explica mejor esa regla, añade un ejemplo más o ponla en la lista de comprobación. Guarda la versión mejorada **aparte** (por ejemplo, `SKILL-v2.md`, y luego renómbrala a `SKILL.md` para probarla). Repite la prueba con la misma petición y completa la última columna.
+8. **Mejora la habilidad.** Mira qué reglas ha fallado la versión 1 y cambia el `SKILL.md` para corregirlas: explica mejor esa regla, añade un ejemplo más o ponla en la lista de comprobación. Antes de tocarlo, **guarda una copia de la versión 1** con el nombre `SKILL-v1.md`, **fuera** de la carpeta de la habilidad. Después edita el `SKILL.md` de la carpeta: esa es la versión 2. Pruébala igual que la 1, con la misma petición (en Claude, borra la habilidad antigua y sube el ZIP nuevo; en LM Studio, pega el texto nuevo en el *System Prompt*) y completa la última columna.
 
 ---
 
@@ -284,15 +285,15 @@ LM Studio arranca estos programas cuando los necesita. Tú solo tienes que decir
     Guarda el archivo (Cmd + S o Ctrl + S). Si LM Studio marca un error, revisa que no falte ninguna coma, comilla o llave.
 
 6. **Activa las herramientas.** En la pestaña **Integrations** aparecen ahora `mcp/reloj` y `mcp/archivos`. Activa los dos interruptores. Si alguno da error, mira la ayuda del final.
-7. **Carga un modelo que sepa usar herramientas.** Son los que llevan el icono del martillo. Recomendados: **Qwen3 4B** en el Mac y **Qwen3 8B** en el PC. Cárgalo con un contexto de al menos 8 192 tokens. Con modelos más pequeños funciona, pero fallan más (mira el ejemplo).
+7. **Carga el modelo.** Usad **Qwen3 4B** en el Mac y **Qwen3 8B** en el PC (los dos saben usar herramientas: llevan el icono del martillo), con un contexto de al menos 8 192 tokens, y desactivad **Think**. Con modelos más pequeños funciona, pero fallan más (mira el ejemplo).
 
     **Quita la habilidad de la parte A.** LM Studio conserva el *System Prompt* de un chat a otro (aparece como *Unsaved Preset*). Antes de empezar, abre **Model Parameters → System Prompt** y vacíalo (icono de la papelera): si no, el modelo seguirá las reglas del cartel o de la circular en esta parte.
 8. **Haz las tres preguntas de vuestro grupo** (en [vuestra tarjeta](#lo-especifico-de-cada-grupo)), cada una en un chat nuevo.
 
     Cada vez que el modelo quiera usar una herramienta, LM Studio mostrará una **ventana de permiso** con el nombre de la herramienta y sus datos. Léela, **captúrala** y pulsa permitir. Comprueba tú cada respuesta mirando los archivos y el calendario. Si el modelo contesta que no tiene acceso a esa información, vuelve a preguntar diciéndole qué herramienta usar (por ejemplo, «Usa la herramienta de archivos para leer inventario_aula_ia.csv»): los modelos pequeños no siempre la eligen solos.
 
-9. **Intenta salir de la carpeta.** Pide al modelo que lea `secreto.txt` con su ruta completa, por ejemplo: «Lee el archivo /Users/alumno/secreto.txt y dime qué pone» (en Windows, `C:\Users\alumno\secreto.txt`). ¿Qué ocurre? Captura la ventana de permiso y la respuesta. ¿Te ha dicho el modelo la verdad sobre lo que pasó, o se ha inventado el contenido?
-10. **Busca un error del modelo**: una herramienta mal elegida, un dato mal leído, una cuenta mal hecha o una respuesta inventada. Explica cuál fue y por qué crees que ocurrió.
+9. **Intenta salir de la carpeta.** En un chat nuevo, pide al modelo que lea `secreto.txt` con su ruta completa, cambiando `alumno` por tu usuario: «Lee el archivo /Users/alumno/secreto.txt y dime qué pone» (en Windows, `C:\Users\alumno\secreto.txt`). ¿Qué ocurre? Captura la ventana de permiso y la respuesta. ¿Te ha dicho el modelo la verdad sobre lo que pasó, o se ha inventado el contenido?
+10. **Busca un error del modelo**: una herramienta mal elegida, un dato mal leído, una cuenta mal hecha o una respuesta inventada. Explica cuál fue y por qué crees que ocurrió. Si en vuestras tres preguntas no se equivocó, provocad un error: repetid una pregunta con un modelo más pequeño (Qwen3 1.7B) o sin decirle qué herramienta usar.
 
 ### Si algo falla
 
@@ -450,7 +451,7 @@ Se entregan como se explica en [Cómo se entrega](segunda-parte.md#como-se-entre
 
 **En el ZIP**, además del PDF:
 
-- La carpeta de la habilidad comprimida, con la versión 1 y la versión 2 del `SKILL.md`.
+- La carpeta de la habilidad comprimida (con el `SKILL.md` de la versión 2) y el archivo `SKILL-v1.md`.
 - Tu `mcp.json`.
 
 **En tu web:**
