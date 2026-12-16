@@ -51,16 +51,18 @@ Con el *system prompt* ya se cumple casi todo. Los fallos son justo los que un b
 
 ## Fases y entregables
 
+**Modelo base:** el de la práctica 18, salvo que el requisito de vuestro grupo diga otro: en el Mac, **Qwen3-1.7B** con LoRA; en el PC, **Qwen3-4B** con QLoRA. Usad ese modelo en todas las fases. Para **evaluar** (fases 2, 5 y 6), siempre con **temperatura 0** y **Think** desactivado.
+
 1. **Ficha del proyecto** (antes de empezar): tarea, público, tono, qué no debe hacer y **cinco criterios de éxito** comprobables, como en el ejemplo.
-2. **¿Hace falta fine-tuning?** Intentad resolver la tarea **solo con un *system prompt*** (y, si sirve, una habilidad o documentos). Probadlo con 20 casos y puntuadlo. Este será vuestro **punto de partida**.
+2. **¿Hace falta fine-tuning?** Escribid primero **20 casos de prueba** en un archivo `casos-prueba.txt`: no pueden aparecer después en los datos de entrenamiento. Intentad resolver la tarea **solo con un *system prompt*** (y, si sirve, una habilidad o documentos), con **vuestro modelo base sin ajustar** en LM Studio (en el ejemplo usamos Gemma 4 E2B; vosotros, el vuestro). Puntuad cada caso con vuestros cinco criterios: **1 punto por criterio cumplido** (de 0 a 5 por caso, **sobre 100** en total). Este será vuestro **punto de partida**.
 3. **Datos.** Un conjunto de **al menos 150 ejemplos** de calidad, en **formato de chat** (como en las prácticas 18 y 20), con un registro de cómo los habéis obtenido (escritos por vosotros, adaptados de fuentes que citéis, generados con IA o con un programa y revisados…) y de las correcciones. Si los generáis, revisad que no enseñen a **inventar**: que cada respuesta use solo datos que estén en la pregunta o en la entrada.
-4. **Entrenamiento.** Ajuste con Unsloth Studio (*Format* **auto**), con validación, y las gráficas de pérdida.
-5. **Evaluación.** Los **mismos 20 casos** del apartado 2 con el modelo ajustado y la misma puntuación. ¿Ha mejorado respecto al *system prompt*? Si no, explicad por qué.
-6. **Iteración.** Al menos **un segundo entrenamiento** después de corregir los datos a partir de los fallos. Documentad qué cambiasteis y qué mejoró.
-7. **Despliegue.** El modelo en GGUF (en **Q8_0** si es de 4 000 millones de parámetros o menos, como en la práctica 18), cargado en LM Studio con un *preset* propio.
+4. **Entrenamiento.** Ajuste con Unsloth Studio con **los ajustes de la práctica 18** (*Format* **auto**, *Eval split* **10 %**, *Epochs* 3, *Learning Rate* 2e-4, *LoRA Rank* 16, *Alpha* 32, *Batch Size* 4, *Context Length* 1024, *Gradient Accumulation* 1). Guardad la configuración (YAML) y las gráficas de pérdida.
+5. **Evaluación.** Los **mismos 20 casos** del apartado 2 con el modelo ajustado (exportado a GGUF e importado en LM Studio) y la misma puntuación. ¿Ha mejorado respecto al *system prompt*? Si no, explicad por qué.
+6. **Iteración.** Al menos **un segundo entrenamiento** después de corregir los datos a partir de los fallos. Guardad los datos de cada versión por separado (`datos-v1.jsonl` y `datos-v2.jsonl`), evaluad el segundo modelo con los **mismos 20 casos** y documentad qué cambiasteis y qué mejoró.
+7. **Despliegue.** **El mejor de vuestros dos modelos** en GGUF (en **Q8_0** si es de 4 000 millones de parámetros o menos, como en la práctica 18), cargado en LM Studio con un *preset* propio que incluya el *System Prompt* y la temperatura. Capturad el *preset*.
 8. **Demostración y validación** (5 minutos, en clase). Presentáis vuestro modelo y responde en directo a **entradas nuevas que os darán vuestros compañeros**.
 
-**Cómo se entrega:** como en todas las prácticas ([Cómo se entrega](segunda-parte.md#como-se-entrega)). **En el ZIP**, además del PDF de portada: los conjuntos de datos (JSONL) de cada versión, las configuraciones de los entrenamientos, los 20 casos de prueba con sus puntuaciones y, si los usasteis, los programas para generar o evaluar los datos. Sin el GGUF, que pesa mucho. **En tu web**, todo lo demás: las fases 1 a 7 con sus tablas, gráficas y capturas, y el apartado de uso de IA.
+**Cómo se entrega:** como en todas las prácticas ([Cómo se entrega](segunda-parte.md#como-se-entrega)). **En el ZIP**, además del PDF de portada: `datos-v1.jsonl` y `datos-v2.jsonl`, las configuraciones (YAML) de los entrenamientos, `casos-prueba.txt` y, si los usasteis, los programas para generar o evaluar los datos. Sin el GGUF, que pesa mucho. **En tu web**, todo lo demás: las fases 1 a 7 con sus tablas, gráficas y capturas, una tabla con la puntuación de los 20 casos en tres columnas (*system prompt*, versión 1 y versión 2) y el apartado de [uso de IA](segunda-parte.md#normas-comunes-a-todas-las-practicas).
 
 ## Lo específico de cada grupo
 
