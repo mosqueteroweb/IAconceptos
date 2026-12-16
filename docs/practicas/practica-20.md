@@ -223,6 +223,7 @@ Se entregan como se explica en [Cómo se entrega](segunda-parte.md#como-se-entre
 **En tu web:**
 
 - La lista de tus preguntas propias y de las respuestas que corregiste.
+- Cuánto tardó el profesor en generar las respuestas y a cuántos tokens por segundo (paso 3).
 - Las respuestas de los tres modelos a las 10 preguntas de prueba.
 - Capturas completas de LM Studio (profesor y estudiante cargados) y de las gráficas de Unsloth.
 - La tabla del apartado 7 y tus conclusiones (máximo 250 palabras).

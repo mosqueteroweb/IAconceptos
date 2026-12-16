@@ -461,6 +461,7 @@ Se entregan como se explica en [Cómo se entrega](segunda-parte.md#como-se-entre
 - Tu petición de prueba.
 - Las tres respuestas (sin habilidad, v1 y v2), como capturas completas o enlaces compartidos.
 - La tabla de comprobación rellena.
+- Qué cambiaste de la versión 1 a la 2, y por qué.
 
 **Parte B:**
 

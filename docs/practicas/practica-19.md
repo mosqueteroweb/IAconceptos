@@ -272,6 +272,6 @@ Se entregan como se explica en [Cómo se entrega](segunda-parte.md#como-se-entre
 **En tu web:**
 
 - La tabla y la gráfica del apartado 7.
-- Las respuestas del apartado 8 y la captura de **Library** con vuestros modelos.
+- Las respuestas del apartado 8, la comparación de la velocidad de LM Studio con la de `llama-bench` y la captura de **Library** con vuestros modelos.
 - Las mediciones del apartado 9 con capturas completas.
 - Los cálculos del apartado 10.

@@ -214,6 +214,8 @@ Se entregan como se explica en [Cómo se entrega](segunda-parte.md#como-se-entre
 **En tu web:**
 
 - Capturas completas de los apartados 1, 2, 5, 6 y 7.
+- La explicación del apartado 2: por qué cambia (o no) la memoria con el contexto.
+- El resultado de vuestro experimento (apartado 7) y qué concluís.
 - La tabla de medias y la gráfica.
 - Los cuatro cuentos del apartado 4 y vuestra explicación.
 - Las respuestas del apartado 5 con vuestra comprobación de cada una.

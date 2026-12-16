@@ -497,6 +497,9 @@ Se entregan como se explica en [Cómo se entrega](segunda-parte.md#como-se-entre
 
 - Tu recuento a mano del CSV.
 - Capturas completas: el servidor local en marcha, la respuesta de `/v1/models`, el agente con cada modelo, las ventanas de permiso y los registros de LM Studio con los tokens.
+- La respuesta a «¿Quién eres?» de cada modelo (apartado 5).
+- El programa y el resultado de la tarea 7 con cada modelo.
 - La tabla de tokens del apartado 8 con tu explicación.
+- Si no usasteis el modelo de NVIDIA de vuestra tarjeta, cuál usasteis y por qué.
 - La tabla comparativa del apartado 12 y tus respuestas (máximo 300 palabras).
 - **Ninguna clave**: si aparece en una captura, tápala.

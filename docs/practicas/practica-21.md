@@ -171,6 +171,8 @@ Se entregan como se explica en [Cómo se entrega](segunda-parte.md#como-se-entre
 
 **En tu web:**
 
-- La tabla y las respuestas de los apartados 4 a 6.
-- Los trozos buscados en el libro, con el resultado.
-- Las capturas completas de vuestro modelo en LM Studio (**Library** y chat).
+- Apartado 4: la tabla de las dos ejecuciones, los tres textos de temperatura y vuestras respuestas.
+- Apartado 5: desde qué paso se separan las pérdidas y los dos trozos buscados en el libro, con el resultado.
+- Apartado 6: los datos del nano-Llama (tokens, parámetros y *embeddings*), su gráfica de pérdidas y vuestra respuesta.
+- Apartado 7: las tres frases con sus respuestas, si están copiadas del libro, la comparación de velocidad con Gemma 4 E2B y las capturas completas de vuestro modelo en LM Studio (**Library** y chat).
+- Las gráficas de pérdidas (`perdidas.png`) de las dos primeras ejecuciones.

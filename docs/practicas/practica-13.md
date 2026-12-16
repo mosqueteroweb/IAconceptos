@@ -161,9 +161,7 @@ Tendréis que enseñar al profesor:
 
 Se entregan como se explica en [Cómo se entrega](segunda-parte.md#como-se-entrega): un ZIP con el PDF de portada y los archivos, y la documentación en tu web.
 
-**En el ZIP**, además del PDF:
-
-- Solo el PDF de portada: esta práctica no tiene archivos.
+**En el ZIP:** solo el PDF de portada. Esta práctica no tiene archivos.
 
 **En tu web:**
 

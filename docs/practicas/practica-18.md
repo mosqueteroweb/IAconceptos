@@ -174,7 +174,7 @@ Se entregan como se explica en [Cómo se entrega](segunda-parte.md#como-se-entre
 **En tu web:**
 
 - Los números de línea de los ejemplos escritos por vosotros.
-- Capturas completas de las gráficas de pérdida.
+- Capturas completas de las gráficas de pérdida de los dos entrenamientos (el del paso 4 y el del experimento).
 - La tabla de puntuaciones antes y después (las 10 preguntas).
 - Las tres respuestas del modelo del experimento.
 - La captura de LM Studio con vuestro modelo cargado.
