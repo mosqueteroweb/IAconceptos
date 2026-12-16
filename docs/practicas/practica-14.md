@@ -82,14 +82,14 @@ Resultados:
 
 ## Vuestra práctica
 
-Haced lo mismo con **la pareja de modelos de vuestro grupo**:
+Haced lo mismo con **la pareja de modelos de vuestro grupo**. Los pasos 2 y 3 se hacen con **los dos modelos**; los pasos 4, 5 y 6, solo con el **primero** de vuestra pareja. En toda la práctica, **Think desactivado**, salvo que vuestro experimento pida lo contrario.
 
 1. **Hardware.** Captura de **Ajustes → Hardware** de vuestro equipo.
 2. **Carga.** La memoria estimada de vuestros dos modelos con 4 096 y 32 768 tokens de contexto, y la explicación. Si un modelo es MLX y LM Studio no muestra la estimación, decidlo y explicad por qué: MLX no reserva la caché KV al cargar, sino a medida que crece la conversación.
-3. **Benchmark.** Las cinco preguntas del [material](#material-las-cinco-preguntas-del-benchmark), tres veces cada una, con temperatura 0 y **Think** desactivado. Hoja de cálculo con todas las mediciones, las medias y una gráfica.
-4. **Muestreo.** El principio de un cuento sobre **el objeto de vuestro grupo**, con temperatura 0,2, 1 y 1,6, y con temperatura 1 y Top K 1.
-5. **Documento.** Guardad el [reglamento del planetario](#material-el-reglamento-del-planetario) en un archivo de texto, adjuntadlo al chat y haced **las tres preguntas de vuestro grupo** y **una pregunta que no esté en el documento**. Comprobad cada respuesta en el reglamento.
-6. **Preset.** Un *preset* con un *System Prompt* para un uso vuestro real.
+3. **Benchmark.** Con **los dos modelos**: las cinco preguntas del [material](#material-las-cinco-preguntas-del-benchmark), tres veces cada una, con temperatura 0. Hoja de cálculo con todas las mediciones, las medias y una gráfica.
+4. **Muestreo.** Con el primer modelo: el principio de un cuento sobre **el objeto de vuestro grupo**, con temperatura 0,2, 1 y 1,6, y con temperatura 1 y Top K 1.
+5. **Documento.** Con el primer modelo: guardad el [reglamento del planetario](#material-el-reglamento-del-planetario) en un archivo de texto, adjuntadlo al chat y haced **las tres preguntas de vuestro grupo** y **una pregunta que no esté en el documento**. Comprobad cada respuesta en el reglamento.
+6. **Preset.** Con el primer modelo: un *preset* con un *System Prompt* para un uso vuestro real ([cómo se crea un preset](../14-ia-local.md#6-model-parameters-los-ajustes-de-la-conversacion)).
 7. **El experimento de vuestro grupo.** El que indica vuestra tarjeta.
 
 ## Lo específico de cada grupo
