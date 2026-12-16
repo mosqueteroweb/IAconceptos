@@ -170,9 +170,11 @@ llama-perplexity -m modelo-Q4_K_M.gguf -f lazarillo.txt -c 512
 llama-perplexity -m modelo-Q2_K.gguf -f lazarillo.txt -c 512
 ```
 
+Y una quinta orden igual con **vuestro nivel extra**.
+
 ### 7. Tabla y gráfica
 
-Haced una tabla con todas las versiones (tamaño, velocidad al escribir y perplejidad) y una gráfica del **tamaño frente a la perplejidad**. ¿Dónde está el «codo», el punto a partir del cual comprimir más ya no compensa?
+Haced una tabla con las cinco versiones (tamaño, velocidad al escribir `tg128` y perplejidad), como la del ejemplo, y una gráfica del **tamaño frente a la perplejidad**. ¿Dónde está el «codo», el punto a partir del cual comprimir más ya no compensa?
 
 ### 8. Tus GGUF en LM Studio
 
@@ -194,11 +196,15 @@ Haced una tabla con todas las versiones (tamaño, velocidad al escribir y perple
 !!! tip "Descargadlos antes de clase"
     Dos versiones de un modelo de 8 000 millones de parámetros ocupan unos 9-10 GB. Con la red del aula, la descarga puede durar más que la sesión: dejadla en marcha antes.
 
-En LM Studio, descargad el modelo de vuestra tarjeta en las dos cuantizaciones indicadas. Mide la velocidad (tres preguntas, tres veces cada una, sin contar la primera respuesta tras cargarlo) y anota la memoria estimada al cargarlo.
+En LM Studio, descargad el modelo de vuestra tarjeta en las dos cuantizaciones indicadas. Con cada una:
+
+1. Cargadlo con *Context Length* **4096** y anotad la memoria estimada (*Estimated Memory Usage*, en la ventana de carga).
+2. Medid la velocidad con las **preguntas 1, 2 y 3** del [benchmark de la práctica 14](practica-14.md#material-las-cinco-preguntas-del-benchmark), tres veces cada una, con temperatura 0 y **Think** desactivado. No contéis la primera respuesta tras cargar el modelo.
+3. Anotad solo la **media** de tok/s de cada pregunta, como en la práctica 14.
 
 ### 10. Cálculo
 
-Con la regla del módulo, calcula cuánto ocuparía un modelo de **14 000 millones de parámetros** en BF16, Q8_0 y Q4_K_M. ¿Cuál cabría en tu equipo? ¿Y en el otro tipo de equipo del aula? Justifícalo con los datos de la pantalla **Hardware** de LM Studio.
+Con la regla del [módulo 9](../09-hardware.md#5-cuanta-memoria-necesita-un-modelo) (parámetros × bytes por parámetro) y los **bits aproximados de la tabla del paso 4** (BF16: 16; Q8_0: 8,5; Q4_K_M: 4,8; recuerda que 8 bits son 1 byte), calcula cuánto ocuparía un modelo de **14 000 millones de parámetros** en BF16, Q8_0 y Q4_K_M. ¿Cuál cabría en tu equipo? ¿Y en el otro tipo de equipo del aula? Justifícalo con los datos de la pantalla **Hardware** de LM Studio.
 
 ## Lo específico de cada grupo
 
@@ -261,7 +267,7 @@ Se entregan como se explica en [Cómo se entrega](segunda-parte.md#como-se-entre
 
 **En el ZIP**, además del PDF:
 
-- `velocidad.txt` y la salida de las órdenes de perplejidad (cópiala en un archivo `perplejidad.txt`).
+- `velocidad.txt` y un archivo `perplejidad.txt` con la línea `Final estimate: PPL =` de cada una de las cinco versiones.
 
 **En tu web:**
 
