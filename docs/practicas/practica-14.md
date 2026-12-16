@@ -23,7 +23,7 @@
 Con más contexto hace falta más memoria para la **caché KV** (módulo 12). En Gemma 4 crece poco porque buena parte de sus capas solo miran una ventana de texto cercano. En el modelo MLX la estimación **no cambia**: LM Studio no incluye ahí el contexto, así que la cifra no es la memoria real. Es un buen ejemplo de que hay que entender lo que se mide. (En LM Studio 0.4.28, la ventana de carga de un modelo MLX ya no muestra ninguna estimación.)
 
 !!! warning "`lms ps` no mide la memoria"
-    La columna **SIZE** de `lms ps` es el **tamaño del archivo** del modelo, no la memoria que ocupa: sale igual con cualquier contexto (lo comprobamos con 4 096 y 32 768 tokens, tanto en GGUF como en MLX). Para la memoria, usad la **estimación de la ventana de carga**.
+    La columna **SIZE** de `lms ps` es el **tamaño del archivo** del modelo, no la memoria que ocupa: sale igual con cualquier contexto (lo comprobamos con 4 096 y 32 768 tokens, tanto en GGUF como en MLX). Para la memoria, usad **Estimated Memory Usage**, arriba de la ventana de ajustes de carga: se abre al elegir el modelo con **Manually choose model load parameters** activado (o con la tecla ++option++ / ++alt++ pulsada), o con el engranaje junto al selector si ya está cargado ([módulo 14](../14-ia-local.md#5-ajustes-de-carga-el-rendimiento)). En los modelos MLX no aparece.
 
 **3. Benchmark.** Temperatura 0, **Think** desactivado (es el botón **Think** de la barra donde se escribe el mensaje, junto a las herramientas; si no aparece, el modelo no razona), las cinco preguntas del [material](#material-las-cinco-preguntas-del-benchmark), tres veces cada una. Medias:
 
