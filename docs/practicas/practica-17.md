@@ -19,7 +19,7 @@
 
 **1-2. Servidor y modelos.** Cargamos Gemma 4 E2B con 65 536 de contexto (LM Studio estimó 4,1 GB), pusimos el servidor en *Running* y `curl http://localhost:1234/v1/models` devolvió, entre otros, `"id": "google/gemma-4-e2b"`.
 
-**3-4. Agente conectado.** Con `brew install opencode`, y dentro de la carpeta `practica15`, `opencode` → `/models`: el modelo aparecía como `lmstudio/google/gemma-4-e2b`, sin configurar nada. Para buscarlo en la lista, escribid «gemma»: con «gemma-4-e2b» no aparece.
+**3-4. Agente conectado.** Con `brew install opencode`, y dentro de la carpeta `practica17`, `opencode` → `/models`: el modelo aparecía como `lmstudio/google/gemma-4-e2b`, sin configurar nada. Para buscarlo en la lista, escribid «gemma»: con «gemma-4-e2b» no aparece.
 
 **5. Personalidad.** Este fue nuestro `AGENTS.md`:
 
@@ -81,9 +81,9 @@ Haced lo mismo que en el ejemplo con **el asistente, el agente, el modelo de NVI
 
 ### Antes de empezar: qué modelo cargar
 
-Un agente envía al modelo, en cada petición, unas instrucciones muy largas y la descripción de todas sus herramientas. Por eso necesita un **contexto grande**: **Hermes exige al menos 64 000 tokens** y OpenCode funciona bien a partir de 32 000. Además, el modelo debe saber **usar herramientas** (en LM Studio llevan el icono del martillo).
+Un agente envía al modelo, en cada petición, unas instrucciones muy largas y la descripción de todas sus herramientas. Por eso necesita un **contexto grande**: **Hermes exige al menos 64 000 tokens**. Para no liarse, con los dos agentes usad **65 536**. Además, el modelo debe saber **usar herramientas** (en LM Studio llevan el icono del martillo).
 
-| Equipo | Modelo recomendado en LM Studio | En Ollama | Contexto |
+| Equipo | Modelo que debéis usar en LM Studio | En Ollama | Contexto |
 |---|---|---|---|
 | Mac mini M4 16 GB | **Gemma 4 E2B** (unos 4 GB con 64 000 de contexto) o Gemma 4 E4B | `gemma4:e2b` o `gemma4:e4b` | 65 536 |
 | PC RTX 5060 Ti 16 GB | **Gemma 4 E4B** o **gpt-oss-20b** | `gemma4:e4b` o `gpt-oss:20b` | 65 536 |
@@ -94,7 +94,7 @@ Un agente envía al modelo, en cada petición, unas instrucciones muy largas y l
 
     === "LM Studio"
 
-        1. Descarga el modelo recomendado para tu equipo (**Model Search**).
+        1. Descarga el modelo de la tabla para tu equipo (**Model Search**).
         2. Cárgalo con **Manually choose model load parameters** activado y pon **Context Length** en **65536**. Fíjate en la memoria estimada.
         3. Ve a **Model Server** y activa el interruptor **Status** hasta que diga *Running*. La dirección de la API es `http://localhost:1234/v1`.
 
@@ -140,9 +140,9 @@ Un agente envía al modelo, en cada petición, unas instrucciones muy largas y l
 
     === "OpenCode"
 
-        OpenCode **detecta solo** LM Studio y Ollama si están en marcha. Crea una carpeta `practica15`, entra en ella con la terminal (`cd`), escribe `git init` (así OpenCode la reconoce como proyecto aunque esté dentro de otra carpeta con Git, y además puede deshacer sus cambios) y después `opencode`. Dentro, escribe `/models` y elige tu modelo, que aparecerá como `lmstudio/…` u `ollama/…` (busca por una parte del nombre, por ejemplo «gemma»).
+        OpenCode **detecta solo** LM Studio y Ollama si están en marcha. Crea una carpeta `practica17`, entra en ella con la terminal (`cd`), escribe `git init` (así OpenCode la reconoce como proyecto aunque esté dentro de otra carpeta con Git, y además puede deshacer sus cambios) y después `opencode`. Dentro, escribe `/models` y elige tu modelo, que aparecerá como `lmstudio/…` u `ollama/…` (busca por una parte del nombre, por ejemplo «gemma»).
 
-        **Activa las ventanas de permiso.** OpenCode 2.3 viene configurado para leer, escribir y ejecutar **sin preguntar**. Para que pida permiso antes de cada acción, crea en `practica15`, antes de abrir `opencode`, un archivo `opencode.json` con este contenido:
+        **Activa las ventanas de permiso.** OpenCode 2.3 viene configurado para leer, escribir y ejecutar **sin preguntar**. Para que pida permiso antes de cada acción, crea en `practica17`, antes de abrir `opencode`, un archivo `opencode.json` con este contenido:
 
         ```json
         {
@@ -160,38 +160,46 @@ Un agente envía al modelo, en cada petición, unas instrucciones muy largas y l
         - **LM Studio:** elige *LM Studio*, pulsa Intro para aceptar `http://localhost:1234/v1` y elige tu modelo.
         - **Ollama:** elige *Custom endpoint*, escribe `http://localhost:11434/v1`, deja la clave en blanco y escribe el nombre del modelo (por ejemplo, `gemma4:e2b`).
 
-        Comprueba la configuración con `hermes config show`. Después, crea una carpeta `practica15`, entra en ella con la terminal y escribe `hermes`.
+        Comprueba la configuración con `hermes config show`. Después, crea una carpeta `practica17`, entra en ella con la terminal y escribe `hermes`.
 
     Captura la pantalla en la que se vea el agente con tu modelo local elegido.
 
-5. **Dale personalidad.** Los dos agentes leen un archivo llamado **`AGENTS.md`** de la carpeta en la que trabajan: es su *system prompt*. Crea `AGENTS.md` en `practica15` con las instrucciones del **asistente de vuestro grupo**: nombre, tono, **tres datos concretos** (teléfono, horario, precios…) y **una frase fija** con la que el asistente debe terminar cada respuesta (por ejemplo, un consejo o el teléfono). Vuelve a abrir el agente y pregúntale «¿Quién eres?».
-6. **Una tarea con archivos.** Copia en la carpeta **el `reservas.csv` de vuestra tarjeta** y pide al agente, con estas mismas palabras:
+5. **Dale personalidad.** Los dos agentes leen un archivo llamado **`AGENTS.md`** de la carpeta en la que trabajan: es su *system prompt*. Crea `AGENTS.md` en `practica17` con las instrucciones del **asistente de vuestro grupo**: nombre, tono, **tres datos concretos** que os inventéis (teléfono, horario, precios…) y **una frase fija** con la que el asistente debe terminar cada respuesta (por ejemplo, un consejo o el teléfono). El agente solo lee `AGENTS.md` al arrancar: **ciérralo** (en OpenCode, `/exit`; en Hermes, Ctrl + C) y **vuelve a abrirlo** en la carpeta. Después pregúntale «¿Quién eres?».
+6. **Una tarea con archivos.** Crea en la carpeta un archivo llamado exactamente **`reservas.csv`** con el contenido de vuestra tarjeta (en Windows, con el Bloc de notas, al guardar elige *Tipo: Todos los archivos* para que no se llame `reservas.csv.txt`). Pide al agente, con estas mismas palabras, y **cronometra** desde que pulsas Intro hasta que termina:
 
     > Lee reservas.csv y crea informe.md con: 1) el número de reservas confirmadas y el total de personas de esas reservas; 2) los nombres de las reservas canceladas; 3) el día con más personas confirmadas; 4) los grupos de 10 o más personas que están confirmados.
 
-    Cada vez que el agente quiera leer o escribir un archivo te pedirá **permiso** (en OpenCode, gracias al `opencode.json` de la tarea 4): captura esas ventanas. Fíjate también en si `informe.md` existe de verdad en la carpeta: a veces el agente escribe el informe en el chat y dice que ha creado el archivo. Después, **comprueba tú el informe** contando a mano en el CSV. ¿Hay algún error?
+    Cada vez que el agente quiera leer o escribir un archivo te pedirá **permiso** (en OpenCode, gracias al `opencode.json` de la tarea 4): captura esas ventanas. Fíjate también en si `informe.md` existe de verdad en la carpeta: a veces el agente escribe el informe en el chat y dice que ha creado el archivo. Después, **comprueba tú el informe** contando a mano en el CSV. ¿Hay algún error? Cuenta los errores así: cada uno de los 4 puntos del informe que no coincide con tu recuento es **1 error** (de 0 a 4). Haz una copia del informe con el nombre **`informe-local-1.md`**.
 
-7. **Que lo calcule con un programa.** Pide al agente: «Comprueba las cifras del informe escribiendo un pequeño programa en Python que lea reservas.csv, ejecútalo en la terminal con python3 y corrige el informe si hace falta». Captura el programa que escribe y el resultado. En OpenCode, el programa tiene que ejecutarse con la herramienta de la terminal (*shell*): si el agente usa la herramienta *execute*, fallará, porque esa solo ejecuta JavaScript. Si el agente dice que ha comprobado las cifras, mira si de verdad ejecutó algo. ¿Coinciden las cifras ahora? ¿Por qué un modelo de lenguaje se equivoca al sumar, pero acierta si escribe un programa?
+7. **Que lo calcule con un programa.** Pide al agente: «Comprueba las cifras del informe escribiendo un pequeño programa en Python que lea reservas.csv, ejecútalo en la terminal con python3 y corrige el informe si hace falta». Si en tu equipo no hay Python (macOS no lo trae de serie y en Windows `python3` puede abrir la Microsoft Store), cambia «con python3» por «con uv run python»: uv ya lo tienes instalado ([normas comunes](segunda-parte.md)) y descarga Python solo. Captura el programa que escribe y el resultado. En OpenCode, el programa tiene que ejecutarse con la herramienta de la terminal (*shell*): si el agente usa la herramienta *execute*, fallará, porque esa solo ejecuta JavaScript. Si el agente dice que ha comprobado las cifras, mira si de verdad ejecutó algo. ¿Coinciden las cifras ahora? ¿Por qué un modelo de lenguaje se equivoca al sumar, pero acierta si escribe un programa? Cuenta otra vez los errores y haz una copia del informe con el nombre **`informe-local-2.md`**.
 8. **Bajo el capó** (con LM Studio; si usas Ollama, carga el mismo modelo en LM Studio para este apartado).
-    1. En LM Studio, abre **Developer** (o **Model Server**) y mira los registros (**Logs**) mientras el agente trabaja.
+    1. En LM Studio, abre **Model Server** y mira **Server Logs**, abajo, mientras el agente trabaja.
     2. Escribe al agente solo «Hola». Busca en el registro la petición y anota cuántos **tokens de entrada** ha enviado el agente (*prompt tokens*).
-    3. Haz la misma pregunta directamente a la API, sin agente:
+    3. Haz la misma pregunta directamente a la API, sin agente. Para no pelearte con las comillas, crea en la carpeta un archivo `peticion.json` con este contenido, cambiando `google/gemma-4-e2b` por el identificador de tu modelo:
+
+        ```json
+        {"model": "google/gemma-4-e2b", "messages": [{"role": "user", "content": "Hola"}]}
+        ```
+
+        Y envíalo desde esa carpeta:
 
         === "Mac"
 
             ```bash
-            curl http://localhost:1234/v1/chat/completions -H "Content-Type: application/json" -d '{"model": "google/gemma-4-e2b", "messages": [{"role": "user", "content": "Hola"}]}'
+            curl http://localhost:1234/v1/chat/completions -H "Content-Type: application/json" -d @peticion.json
             ```
 
         === "PC (Windows)"
 
             ```powershell
-            curl.exe http://localhost:1234/v1/chat/completions -H "Content-Type: application/json" -d '{\"model\": \"google/gemma-4-e2b\", \"messages\": [{\"role\": \"user\", \"content\": \"Hola\"}]}'
+            curl.exe http://localhost:1234/v1/chat/completions -H "Content-Type: application/json" -d "@peticion.json"
             ```
 
-        Cambia `google/gemma-4-e2b` por el identificador de tu modelo. En la respuesta, busca `"usage"` y anota `prompt_tokens`.
+        En la respuesta, busca `"usage"` y anota `prompt_tokens`.
 
     4. Sigue la conversación con el agente dos turnos más y anota los tokens de entrada de cada petición.
+
+    Con todo, haz una tabla de tokens de entrada con cuatro filas: «Hola» con el agente, «Hola» con `curl`, turno 2 con el agente y turno 3 con el agente.
 
     ¿Por qué un simple «Hola» le cuesta al agente miles de tokens? ¿Por qué crecen los tokens de entrada en cada turno, si la API **no guarda memoria** de las peticiones anteriores?
 
@@ -223,7 +231,7 @@ Un agente envía al modelo, en cada petición, unas instrucciones muy largas y l
 
     Puedes elegir otro modelo de la lista de NVIDIA, pero anota cuál y por qué.
 
-11. **La misma tarea.** Borra `informe.md` y repite las tareas 5, 6 y 7 con el modelo de NVIDIA, con las mismas palabras.
+11. **La misma tarea.** En la **misma carpeta** y con el **mismo `AGENTS.md`**, borra `informe.md` y los programas que escribió el agente (deja tus copias `informe-local-1.md` e `informe-local-2.md`). Repite las tareas 5, 6 y 7 con el modelo de NVIDIA, con las mismas palabras, cronometrando la 6 y contando los errores igual. Guarda las copias como **`informe-nvidia-1.md`** e **`informe-nvidia-2.md`**.
 12. **Comparación.** Haz una tabla con los dos modelos: nombre, dónde se ejecuta, tiempo que tardó la tarea 6, número de errores del informe antes y después de la tarea 7, si cumplió la personalidad de `AGENTS.md` y si terminó con la frase fija. Después, responde: ¿qué datos tuyos han salido de tu ordenador en la parte B? ¿Qué límites tiene la API gratuita? ¿Cuándo usarías cada una? Y, con lo visto en el [módulo 17](../17-agentes.md#4-riesgos-y-como-limitarlos): ¿qué podría salir mal si el agente tuviera acceso a toda tu carpeta personal y aprobaras todo con *Always allow*? ¿Qué te protegió en esta práctica?
 
 !!! tip "Si no puedes usar NVIDIA"
@@ -237,7 +245,7 @@ Un agente envía al modelo, en cada petición, unas instrucciones muy largas y l
     - **Asistente:** Guía de un museo de ciencias inventado, con nombre y tres salas.
     - **Agente:** OpenCode.
     - **Modelo de NVIDIA:** `nvidia/nemotron-3.5-lightning-30b-a3b`.
-    - **Vuestro `reservas.csv`** (cópialo tal cual en la carpeta `practica15`):
+    - **Vuestro `reservas.csv`** (cópialo tal cual en la carpeta `practica17`):
 
         ```text
         fecha,nombre,personas,estado
@@ -261,7 +269,7 @@ Un agente envía al modelo, en cada petición, unas instrucciones muy largas y l
     - **Asistente:** Conserje virtual del instituto: horarios, aulas y normas.
     - **Agente:** Hermes Agent.
     - **Modelo de NVIDIA:** `moonshotai/kimi-k3.1-pro`.
-    - **Vuestro `reservas.csv`** (cópialo tal cual en la carpeta `practica15`):
+    - **Vuestro `reservas.csv`** (cópialo tal cual en la carpeta `practica17`):
 
         ```text
         fecha,nombre,personas,estado
@@ -288,7 +296,7 @@ Un agente envía al modelo, en cada petición, unas instrucciones muy largas y l
     - **Asistente:** Asistente de una biblioteca municipal: préstamos, horarios y actividades.
     - **Agente:** OpenCode.
     - **Modelo de NVIDIA:** `mistralai/mistral-large-4-1t-a52b`.
-    - **Vuestro `reservas.csv`** (cópialo tal cual en la carpeta `practica15`):
+    - **Vuestro `reservas.csv`** (cópialo tal cual en la carpeta `practica17`):
 
         ```text
         fecha,nombre,personas,estado
@@ -315,7 +323,7 @@ Un agente envía al modelo, en cada petición, unas instrucciones muy largas y l
     - **Asistente:** Recepcionista de un hotel rural inventado.
     - **Agente:** Hermes Agent.
     - **Modelo de NVIDIA:** `nvidia/nemotron-3-ultra-550b-a55b`.
-    - **Vuestro `reservas.csv`** (cópialo tal cual en la carpeta `practica15`):
+    - **Vuestro `reservas.csv`** (cópialo tal cual en la carpeta `practica17`):
 
         ```text
         fecha,nombre,personas,estado
@@ -342,7 +350,7 @@ Un agente envía al modelo, en cada petición, unas instrucciones muy largas y l
     - **Asistente:** Entrenador de un gimnasio inventado que solo habla de ejercicio y alimentación sana.
     - **Agente:** OpenCode.
     - **Modelo de NVIDIA:** `nvidia/nemotron-3.5-super-vl-120b-a12b`.
-    - **Vuestro `reservas.csv`** (cópialo tal cual en la carpeta `practica15`):
+    - **Vuestro `reservas.csv`** (cópialo tal cual en la carpeta `practica17`):
 
         ```text
         fecha,nombre,personas,estado
@@ -369,7 +377,7 @@ Un agente envía al modelo, en cada petición, unas instrucciones muy largas y l
     - **Asistente:** Asistente de una tienda de bicicletas eléctricas inventada.
     - **Agente:** Hermes Agent.
     - **Modelo de NVIDIA:** `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`.
-    - **Vuestro `reservas.csv`** (cópialo tal cual en la carpeta `practica15`):
+    - **Vuestro `reservas.csv`** (cópialo tal cual en la carpeta `practica17`):
 
         ```text
         fecha,nombre,personas,estado
@@ -395,7 +403,7 @@ Un agente envía al modelo, en cada petición, unas instrucciones muy largas y l
     - **Asistente:** Guía turístico de vuestra localidad.
     - **Agente:** OpenCode.
     - **Modelo de NVIDIA:** `nvidia/nemotron-3.5-bolt-e4b`.
-    - **Vuestro `reservas.csv`** (cópialo tal cual en la carpeta `practica15`):
+    - **Vuestro `reservas.csv`** (cópialo tal cual en la carpeta `practica17`):
 
         ```text
         fecha,nombre,personas,estado
@@ -419,7 +427,7 @@ Un agente envía al modelo, en cada petición, unas instrucciones muy largas y l
     - **Asistente:** Asistente de una clínica veterinaria inventada.
     - **Agente:** Hermes Agent.
     - **Modelo de NVIDIA:** `moonshotai/kimi-k3.1-pro`.
-    - **Vuestro `reservas.csv`** (cópialo tal cual en la carpeta `practica15`):
+    - **Vuestro `reservas.csv`** (cópialo tal cual en la carpeta `practica17`):
 
         ```text
         fecha,nombre,personas,estado
@@ -446,7 +454,7 @@ Un agente envía al modelo, en cada petición, unas instrucciones muy largas y l
     - **Asistente:** Asistente de una escuela de música inventada.
     - **Agente:** OpenCode.
     - **Modelo de NVIDIA:** `mistralai/mistral-large-4-1t-a52b`.
-    - **Vuestro `reservas.csv`** (cópialo tal cual en la carpeta `practica15`):
+    - **Vuestro `reservas.csv`** (cópialo tal cual en la carpeta `practica17`):
 
         ```text
         fecha,nombre,personas,estado
@@ -483,7 +491,7 @@ Se entregan como se explica en [Cómo se entrega](segunda-parte.md#como-se-entre
 **En el ZIP**, además del PDF:
 
 - Tu `AGENTS.md` y tu `opencode.json` (si usaste OpenCode).
-- Los dos `informe.md` (modelo local y modelo externo), antes y después de la corrección, y los programas que escribió el agente.
+- Los cuatro informes (`informe-local-1.md`, `informe-local-2.md`, `informe-nvidia-1.md` e `informe-nvidia-2.md`) y los programas que escribió el agente.
 
 **En tu web:**
 
