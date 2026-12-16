@@ -96,13 +96,13 @@ Con temperatura 0,8 y un límite de 100 tokens, a unos **700 tok/s** (Gemma 4 E2
 
 Haced lo mismo que en el ejemplo con **el libro y el cambio de vuestro grupo** (en [vuestra tarjeta](#lo-especifico-de-cada-grupo)):
 
-1. **Preparad la carpeta** y descargad el script (en Windows, `curl.exe`).
-2. **Primera ejecución** con la configuración por defecto, vuestro libro y vuestra frase de comienzo.
-3. **Segunda ejecución** con vuestro cambio.
-4. **Comparad:** tabla de las dos ejecuciones (parámetros, tiempo, pérdidas finales y mínimo de validación), los textos de las tres temperaturas y la comparación con el *Lazarillo* del ejemplo. ¿Vuestro libro es más o menos «difícil» de aprender? ¿Influye su tamaño?
-5. **¿Ha memorizado?** ¿Se separan las pérdidas de entrenamiento y validación? ¿Desde qué paso? Buscad **dos trozos** de 4 o 5 palabras de los textos generados en `libro-NNNN.txt`.
-6. **El nano-Llama** con vuestro libro. Tokens frente a caracteres, parámetros frente a *embeddings* y la gráfica de pérdidas. ¿Memoriza más o menos que el del ejemplo? ¿Por qué?
-7. **En LM Studio**: importad el GGUF (si `lms` no se encuentra, en Mac está en `~/.lmstudio/bin/lms` y en Windows en `C:\Users\tu_usuario\.lmstudio\bin\lms.exe`), cargadlo con temperatura 0,8 y límite de 100 tokens, y escribid el principio de **tres frases típicas de vuestro libro**. Buscad si sus respuestas están copiadas del libro. Comparad su velocidad con la de Gemma 4 E2B en vuestro equipo.
+1. **Preparad la carpeta** `practica21`, abrid la terminal dentro y descargad el script (en Windows, `curl.exe`).
+2. **Primera ejecución** con la configuración por defecto, vuestro libro y vuestra frase de comienzo. El script descarga el libro (`libro-NNNN.txt`, en la misma carpeta) y deja todo en una carpeta `resultados-NNNN-capas4-dim256-contexto128-pasos5000`: `resumen.txt` (parámetros y tiempo), `perdidas.csv` y `perdidas.png` (las pérdidas) y `textos.txt` (los textos generados).
+3. **Segunda ejecución** con vuestro cambio. Crea otra carpeta de resultados, con el cambio en su nombre: no se borra la primera.
+4. **Comparad:** una tabla de las dos ejecuciones con los parámetros y el tiempo (de `resumen.txt`), la pérdida final de entrenamiento y de validación, y la validación **mínima** con el paso en que se alcanzó (de `perdidas.csv`). Copiad también los tres textos de **temperatura 0.3, 0.8 y 1.3** del `textos.txt` de la segunda ejecución, como en el ejemplo, y comparad con el *Lazarillo* del ejemplo. ¿Vuestro libro es más o menos «difícil» de aprender? ¿Influye su tamaño?
+5. **¿Ha memorizado?** ¿Se separan las pérdidas de entrenamiento y validación? ¿Desde qué paso? Buscad **dos trozos** de 4 o 5 palabras de los `textos.txt` de las dos ejecuciones en `libro-NNNN.txt` (con Cmd + F o Ctrl + F), y decid si aparecen tal cual.
+6. **El nano-Llama** con vuestro libro (crea la carpeta `resultados-NNNN-llama`; puede tardar más de 10 minutos: dejadlo en marcha). Tokens frente a caracteres, parámetros frente a *embeddings* (de su `resumen.txt`) y la gráfica de pérdidas. ¿Memoriza más o menos que el del ejemplo? ¿Por qué?
+7. **En LM Studio**: importad el GGUF de `resultados-NNNN-llama` cambiando `alumno` por vuestro número de grupo (`--user-repo grupo3/practica21`; si `lms` no se encuentra, en Mac está en `~/.lmstudio/bin/lms` y en Windows en `C:\Users\tu_usuario\.lmstudio\bin\lms.exe`). Cargadlo y, en **Model Parameters → Settings**, poned *Temperature* `0.8` (con punto) y activad *Limit Response Length* con **100** tokens. Escribid el principio de **tres frases típicas de vuestro libro**, cada una en un chat nuevo, y buscad si sus respuestas están copiadas del libro. Comparad su velocidad (tok/s) con la de Gemma 4 E2B en vuestro equipo: usad la media de la práctica 14 o, si no la tenéis, cargad Gemma 4 E2B y hacedle una pregunta.
 
     Dos cosas que pueden extrañaros: en **Library** aparece con la cuantización «??» (el archivo no indica el tipo; es normal), y **no es un modelo de chat**: no responde a preguntas, solo continúa el texto que le escribís.
 
