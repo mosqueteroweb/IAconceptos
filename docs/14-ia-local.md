@@ -163,7 +163,7 @@ En el panel derecho del chat, pestaña **Model Parameters**, están los ajustes 
 
 **Settings.**
 
-- **Temperature:** la creatividad de las respuestas ([módulo 12](12-inferencia.md#5-como-elige-cada-palabra-el-muestreo)). LM Studio carga la que recomienda el fabricante de cada modelo (1 en Gemma 4; 0,7 u 0,8 en otros). La barra va de 0 a 1, pero en la casilla de la derecha puedes **escribir** valores mayores, como 1,6. Por encima de 1 las respuestas se vuelven cada vez más raras.
+- **Temperature:** la creatividad de las respuestas ([módulo 12](12-inferencia.md#5-como-elige-cada-palabra-el-muestreo)). LM Studio carga la que recomienda el fabricante de cada modelo (1 en Gemma 4; 0,7 u 0,8 en otros). La barra va de 0 a 1, pero en la casilla de la derecha puedes **escribir** valores mayores, como 1,6. Por encima de 1 las respuestas se vuelven cada vez más raras. En LM Studio los decimales se escriben **con punto**: `1.6`, no `1,6`.
 - **Limit Response Length:** fija un máximo de tokens por respuesta.
 - **Context Overflow:** qué hacer cuando la conversación no cabe en el contexto. **Truncate Middle** (por defecto) conserva el principio (las instrucciones) y lo más reciente y descarta lo del medio; **Rolling Window** olvida lo más antiguo; **Stop at Limit** detiene la respuesta.
 - **Stop Strings:** textos que, si el modelo los escribe, cortan la respuesta. Útil para automatizar.
