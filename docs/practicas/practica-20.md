@@ -13,10 +13,10 @@
 
 | Equipo | Profesor (en LM Studio) | Estudiante (en Unsloth Studio) |
 |---|---|---|
-| Mac mini M4 16 GB | Qwen3 8B en Q4_K_M | Qwen3-0.6B |
-| PC RTX 5060 Ti 16 GB | gpt-oss-20b o Qwen3 14B en Q4_K_M | Qwen3-0.6B o Qwen3-1.7B |
+| Mac mini M4 16 GB | Qwen3 8B en Q4_K_M (`qwen/qwen3-8b`) | Qwen3-0.6B, con LoRA |
+| PC RTX 5060 Ti 16 GB | Qwen3 14B en Q4_K_M (`qwen/qwen3-14b`) | Qwen3-1.7B, con QLoRA |
 
-En el Mac, **expulsa el profesor** de LM Studio (*Eject*) antes de entrenar al estudiante, para liberar memoria.
+Usad **esos dos modelos en toda la práctica**. Entre paréntesis está el identificador del profesor que piden las órdenes; si el vuestro es distinto, lo veréis en **Model Server → Loaded Models**. En el Mac, **expulsa el profesor** de LM Studio (*Eject*) antes de entrenar al estudiante, para liberar memoria.
 
 ## Ejemplo resuelto
 
@@ -94,15 +94,15 @@ unsloth train --model unsloth/Qwen3-0.6B --local-dataset datos_profesor.jsonl --
 
 Haced lo mismo que en el ejemplo con **el tema y el estilo de vuestro grupo** (en [vuestra tarjeta](#lo-especifico-de-cada-grupo)) y el profesor de vuestro tipo de equipo. En las órdenes, cambiad `qwen/qwen3-8b` por el identificador de vuestro profesor.
 
-1. **Preguntas.** Con LM Studio abierto, el profesor cargado y el servidor en marcha (**Model Server → Status: Running**), generad **150 preguntas** sobre vuestro tema. En la terminal, dentro de la carpeta donde está el script (cambia el modelo y el tema por los tuyos):
+1. **Preguntas.** Cread una carpeta `practica20`, guardad dentro el script y abrid la terminal en ella. Con LM Studio abierto, el profesor cargado y el servidor en marcha (**Model Server → Status: Running**), generad **150 preguntas** sobre vuestro tema (cambia el modelo y el tema por los tuyos):
 
     ```bash
     uv run destilar_profesor.py preguntas --modelo qwen/qwen3-8b --tema "la Edad Media en la península ibérica" --n 150
     ```
 
-    **Revisa** el archivo `preguntas.txt`: elimina las repetidas, las ambiguas o las que no sean del tema, y añade **al menos 20 escritas por ti**.
+    **Revisa** el archivo `preguntas.txt`: elimina las repetidas (también las casi repetidas, como en el ejemplo), las ambiguas o las que no sean del tema, y añade **al menos 20 escritas por ti**. Deja **una pregunta por línea**: el script lee el archivo así.
 
-2. **Prueba aparte.** Aparta **10 preguntas** que no usarás para entrenar: sácalas de `preguntas.txt` y guárdalas en otro archivo.
+2. **Prueba aparte.** Aparta **10 preguntas** que no usarás para entrenar: sácalas de `preguntas.txt` (bórralas de allí) y guárdalas en un archivo `prueba.txt`.
 3. **Respuestas del profesor.** Generad las respuestas con **el estilo de vuestra tarjeta** (la opción `--estilo` cambia las instrucciones que recibe el profesor):
 
     ```bash
@@ -111,10 +111,14 @@ Haced lo mismo que en el ejemplo con **el tema y el estilo de vuestro grupo** (e
 
     Anota cuánto tarda y a cuántos tokens por segundo trabaja el profesor. Revisa al menos **20 respuestas** de `datos_profesor.jsonl` y corrige las que tengan errores. Si se corta, vuelve a ejecutar la orden: continúa donde lo dejó. El script **no guarda** las respuestas vacías o cortadas y avisa al final de cuántas son: repite la orden para que las vuelva a pedir. No hagas otra cosa con la GPU mientras tanto (otro modelo, otra práctica): el profesor irá mucho más lento.
 
-4. **Antes.** Haz las 10 preguntas de prueba al **profesor** y al **estudiante** sin entrenar, en LM Studio, con **Think** desactivado. Guarda las respuestas y su velocidad. En el Mac, el Qwen3-0.6B que descarga LM Studio puede ser **MLX de 4 bits**: ocupa la mitad que vuestro destilado en Q8_0 y va más rápido por eso, no por la destilación. Indicad el formato de cada modelo en la tabla.
-5. **Destilación.** Ajusta el estudiante con **Unsloth Studio** usando tu archivo `datos_profesor.jsonl` (*Format* **auto**, porque el script lo guarda en formato de chat; 10 % de validación; **Gradient Accumulation 2**). Captura las gráficas de pérdida y guarda la configuración.
-6. **Después.** Exporta el estudiante a GGUF en **Q8_0** (en Studio, *Export*; desde la terminal, `unsloth export estudiante exportado -f gguf -q q8_0`, que indica al final dónde ha guardado el archivo), impórtalo en LM Studio (`lms import -c -y --user-repo alumno/practica20 archivo.gguf`) y hazle las 10 preguntas de prueba.
-7. **Comparación.** Haz una tabla con los tres modelos: tamaño del archivo, memoria al cargarlo, tokens por segundo y una puntuación de 0 a 2 de cada respuesta (corrección y estilo). ¿Cuánto se acerca el estudiante al profesor? ¿En qué falla?
+4. **Antes.** Haz las 10 preguntas de prueba al **profesor** y al **estudiante** sin entrenar, en LM Studio, con **temperatura 0** y **Think** desactivado, cada pregunta en un chat nuevo. Guarda las respuestas y los tok/s que indica LM Studio debajo de cada una. En el Mac, el Qwen3-0.6B que descarga LM Studio puede ser **MLX de 4 bits**: ocupa la mitad que vuestro destilado en Q8_0 y va más rápido por eso, no por la destilación. Indicad el formato de cada modelo en la tabla.
+5. **Destilación.** Ajusta el estudiante con **Unsloth Studio** usando tu archivo `datos_profesor.jsonl`, con los ajustes de la práctica 18 salvo uno: *Format* **auto** (el script lo guarda en formato de chat), *Eval split* **10 %**, *Epochs* 3, *Learning Rate* 2e-4, *LoRA Rank* 16, *Alpha* 32, *Batch Size* 4, *Context Length* 1024 y *Gradient Accumulation* **2**. Pulsa **Save** para guardar la configuración (YAML) y captura las gráficas de pérdida.
+6. **Después.** Exporta el estudiante a GGUF en **Q8_0** (en Studio, *Export*; desde la terminal, `unsloth export estudiante exportado -f gguf -q q8_0`, que indica al final dónde ha guardado el archivo), impórtalo en LM Studio (`lms import -c -y --user-repo grupo3/practica20 archivo.gguf`, cambiando `grupo3` por vuestro número de grupo) y hazle las 10 preguntas de prueba, igual que en el paso 4.
+7. **Comparación.** Haz una tabla con los tres modelos: tamaño del archivo, formato (GGUF o MLX y bits), memoria al cargarlo con *Context Length* 4096 (*Estimated Memory Usage*; si no aparece, «no disponible»), la **media** de tokens por segundo de las 10 preguntas y la suma de las puntuaciones. Puntúa cada respuesta como en la práctica 18:
+    - **Correcta:** 0 = falsa o inventada; 1 = incompleta o con algún error; 2 = correcta.
+    - **Estilo:** 0 = no sigue el estilo de vuestra tarjeta; 1 = a medias; 2 = lo sigue claramente.
+
+    ¿Cuánto se acerca el estudiante al profesor? ¿En qué falla?
 
 ## Lo específico de cada grupo
 
@@ -126,7 +130,6 @@ Haced lo mismo que en el ejemplo con **el tema y el estilo de vuestro grupo** (e
         Eres un profesor experto y paciente. Responde en español, en un párrafo de 3 a 6 frases que incluye siempre un dato numérico. No uses listas ni encabezados.
         ```
 
-    - **Para la comparación (tarea 7):** puntuad también de 0 a 2 si cada respuesta cumple vuestro estilo.
 
 ??? abstract "Grupo 2"
     - **Tema:** La Edad Media en la península ibérica.
@@ -136,7 +139,6 @@ Haced lo mismo que en el ejemplo con **el tema y el estilo de vuestro grupo** (e
         Eres un profesor experto y paciente. Responde en español, en un párrafo de 3 a 6 frases que incluye siempre una fecha. No uses listas ni encabezados.
         ```
 
-    - **Para la comparación (tarea 7):** puntuad también de 0 a 2 si cada respuesta cumple vuestro estilo.
 
 ??? abstract "Grupo 3"
     - **Tema:** El cuerpo humano: aparatos y sistemas.
@@ -146,7 +148,6 @@ Haced lo mismo que en el ejemplo con **el tema y el estilo de vuestro grupo** (e
         Eres un profesor experto y paciente. Responde en español, en un párrafo de 3 a 6 frases que incluye siempre una comparación con algo de la vida diaria. No uses listas ni encabezados.
         ```
 
-    - **Para la comparación (tarea 7):** puntuad también de 0 a 2 si cada respuesta cumple vuestro estilo.
 
 ??? abstract "Grupo 4"
     - **Tema:** Economía doméstica: ahorro, nómina e impuestos.
@@ -156,7 +157,6 @@ Haced lo mismo que en el ejemplo con **el tema y el estilo de vuestro grupo** (e
         Eres un profesor experto y paciente. Responde en español, en un párrafo de 3 a 6 frases que incluye siempre un ejemplo con euros. No uses listas ni encabezados.
         ```
 
-    - **Para la comparación (tarea 7):** puntuad también de 0 a 2 si cada respuesta cumple vuestro estilo.
 
 ??? abstract "Grupo 5"
     - **Tema:** La Segunda Guerra Mundial.
@@ -166,7 +166,6 @@ Haced lo mismo que en el ejemplo con **el tema y el estilo de vuestro grupo** (e
         Eres un profesor experto y paciente. Responde en español, en un párrafo de exactamente tres frases, sin adjetivos valorativos. No uses listas ni encabezados.
         ```
 
-    - **Para la comparación (tarea 7):** puntuad también de 0 a 2 si cada respuesta cumple vuestro estilo.
 
 ??? abstract "Grupo 6"
     - **Tema:** Química de la cocina.
@@ -176,7 +175,6 @@ Haced lo mismo que en el ejemplo con **el tema y el estilo de vuestro grupo** (e
         Eres un profesor experto y paciente. Responde en español, en un párrafo de 3 a 6 frases que termina siempre con un consejo práctico. No uses listas ni encabezados.
         ```
 
-    - **Para la comparación (tarea 7):** puntuad también de 0 a 2 si cada respuesta cumple vuestro estilo.
 
 ??? abstract "Grupo 7"
     - **Tema:** Ciberseguridad para usuarios.
@@ -186,7 +184,6 @@ Haced lo mismo que en el ejemplo con **el tema y el estilo de vuestro grupo** (e
         Eres un profesor experto y paciente. Responde en español, en un párrafo de 3 a 6 frases que termina siempre con una pregunta de repaso. No uses listas ni encabezados.
         ```
 
-    - **Para la comparación (tarea 7):** puntuad también de 0 a 2 si cada respuesta cumple vuestro estilo.
 
 ??? abstract "Grupo 8"
     - **Tema:** Arte del Renacimiento.
@@ -196,7 +193,6 @@ Haced lo mismo que en el ejemplo con **el tema y el estilo de vuestro grupo** (e
         Eres un profesor experto y paciente. Responde en español, en un párrafo de 3 a 6 frases que cita siempre una obra y su autor. No uses listas ni encabezados.
         ```
 
-    - **Para la comparación (tarea 7):** puntuad también de 0 a 2 si cada respuesta cumple vuestro estilo.
 
 ??? abstract "Grupo 9"
     - **Tema:** Historia del cine.
@@ -206,7 +202,6 @@ Haced lo mismo que en el ejemplo con **el tema y el estilo de vuestro grupo** (e
         Eres un profesor experto y paciente. Responde en español, en un párrafo de 3 a 6 frases que menciona siempre una película y su año. No uses listas ni encabezados.
         ```
 
-    - **Para la comparación (tarea 7):** puntuad también de 0 a 2 si cada respuesta cumple vuestro estilo.
 
 ## Validación en clase
 
@@ -222,8 +217,8 @@ Se entregan como se explica en [Cómo se entrega](segunda-parte.md#como-se-entre
 
 **En el ZIP**, además del PDF:
 
-- `preguntas.txt` y `datos_profesor.jsonl`.
-- La configuración guardada.
+- `preguntas.txt`, `prueba.txt` y `datos_profesor.jsonl`.
+- La configuración guardada (YAML).
 
 **En tu web:**
 
