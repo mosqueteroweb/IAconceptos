@@ -86,7 +86,7 @@ Haced lo mismo con **la pareja de modelos de vuestro grupo**. Los pasos 2 y 3 se
 
 1. **Hardware.** Captura de **Ajustes → Hardware** de vuestro equipo.
 2. **Carga.** La memoria estimada de vuestros dos modelos con 4 096 y 32 768 tokens de contexto, y la explicación. Si un modelo es MLX y LM Studio no muestra la estimación, decidlo y explicad por qué: MLX no reserva la caché KV al cargar, sino a medida que crece la conversación.
-3. **Benchmark.** Con **los dos modelos**: las cinco preguntas del [material](#material-las-cinco-preguntas-del-benchmark), tres veces cada una, con temperatura 0. Hoja de cálculo con todas las mediciones, las medias y una gráfica.
+3. **Benchmark.** Con **los dos modelos**: las cinco preguntas del [material](#material-las-cinco-preguntas-del-benchmark), tres veces cada una, con temperatura 0. En una hoja de cálculo, la **media** de las tres ejecuciones de cada pregunta (primer token y tok/s) de cada modelo, como en la tabla del ejemplo, y una gráfica. No hace falta entregar cada medición.
 4. **Muestreo.** Con el primer modelo: el principio de un cuento sobre **el objeto de vuestro grupo**, con temperatura 0,2, 1 y 1,6, y con temperatura 1 y Top K 1. La barra de *Temperature* solo llega a 1: el 1,6 se **escribe** en la casilla de al lado, **con punto** (`1.6`). En LM Studio todos los decimales van con punto: `0.2`, `0.5`, `1.5`…
 5. **Documento.** Con el primer modelo: guardad el [reglamento del planetario](#material-el-reglamento-del-planetario) en un archivo de texto, adjuntadlo al chat y haced **las tres preguntas de vuestro grupo** y **una pregunta que no esté en el documento**. Comprobad cada respuesta en el reglamento.
 6. **Preset.** Con el primer modelo: un *preset* con un *System Prompt* para un uso vuestro real ([cómo se crea un preset](../14-ia-local.md#6-model-parameters-los-ajustes-de-la-conversacion)).
@@ -209,12 +209,12 @@ Se entregan como se explica en [Cómo se entrega](segunda-parte.md#como-se-entre
 
 **En el ZIP**, además del PDF:
 
-- La hoja de cálculo con las mediciones.
+- La hoja de cálculo con las medias y la gráfica.
 
 **En tu web:**
 
 - Capturas completas de los apartados 1, 2, 5, 6 y 7.
-- Las medias y la gráfica de la hoja de cálculo.
+- La tabla de medias y la gráfica.
 - Los cuatro cuentos del apartado 4 y vuestra explicación.
 - Las respuestas del apartado 5 con vuestra comprobación de cada una.
 - Un análisis (máximo 250 palabras): ¿qué modelo elegiríais para vuestro equipo y para qué tarea, **con vuestras cifras**?
