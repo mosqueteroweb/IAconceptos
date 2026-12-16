@@ -254,7 +254,7 @@ En **Model Server**, el interruptor **Status** arranca un servidor en `http://12
 - A la izquierda, **Developer Docs** incluye la documentación completa de la API dentro de la propia aplicación.
 
 !!! info "Más allá de la ventana"
-    - **`lms`**: la herramienta de terminal de LM Studio. `lms get google/gemma-4-e2b` descarga un modelo, `lms ls` lista los descargados, `lms load` lo carga, `lms ps` muestra los que están en memoria y `lms chat` abre un chat en la propia terminal.
+    - **`lms`**: la herramienta de terminal de LM Studio. `lms get google/gemma-4-e2b` descarga un modelo, `lms ls` lista los descargados, `lms load` lo carga, `lms ps` muestra los que están en memoria (su columna SIZE es el tamaño del archivo, no la memoria que ocupan) y `lms chat` abre un chat en la propia terminal.
     - **Servicio sin ventana:** en *Ajustes → Developer → Enable Local LLM Service* el servidor funciona aunque cierres la aplicación.
     - **Hardware:** *Ajustes → Hardware* muestra tu CPU, GPU y memoria, y los **guardarraíles** que impiden cargar un modelo que bloquearía el equipo.
     - **LM Link** y **Locally** (la aplicación para iPhone y iPad) permiten usar desde otros dispositivos los modelos de tu ordenador.
