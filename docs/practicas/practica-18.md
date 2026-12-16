@@ -11,9 +11,11 @@
 
 | Equipo | Modelo base | Método en Unsloth Studio |
 |---|---|---|
-| Mac mini M4 16 GB | Qwen3-1.7B | LoRA (o QLoRA si está disponible) |
-| PC RTX 5060 Ti 16 GB | Gemma 4 E2B o Qwen3-4B | QLoRA |
+| Mac mini M4 16 GB | Qwen3-1.7B | LoRA |
+| PC RTX 5060 Ti 16 GB | Qwen3-4B | QLoRA |
 | Google Colab | Gemma 4 E2B | QLoRA, con el [cuaderno de Unsloth Studio](https://colab.research.google.com/github/unslothai/unsloth/blob/main/studio/Unsloth_Studio_Colab.ipynb) |
+
+Usad **ese modelo en toda la práctica**: en las pruebas de antes (en LM Studio, el mismo modelo sin ajustar), en el entrenamiento y en el experimento.
 
 ## Ejemplo resuelto
 
@@ -96,13 +98,14 @@ Al terminar, la orden indica dónde ha guardado el archivo (línea «Saved to…
 
 ## Vuestra práctica
 
-1. **Datos.** Un JSONL en **formato de chat** (como el del ejemplo) con **al menos 60 ejemplos** del **estilo de vuestro grupo**, sobre temas variados. Podéis usar una IA para generar borradores, pero **revisad y corregid cada ejemplo** y escribid **al menos 20** desde cero (marcadlos en una lista).
+1. **Datos.** Un JSONL en **formato de chat** (como el del ejemplo: un ejemplo por línea) con **al menos 60 ejemplos** del **estilo de vuestro grupo**, sobre temas variados. Podéis usar una IA para generar borradores, pero **revisad y corregid cada ejemplo** y escribid **al menos 20** desde cero: anotad sus **números de línea**.
 2. **Prueba aparte.** **10 preguntas de prueba** que no estén en los datos: las **tres de vuestra tarjeta** y siete vuestras.
-3. **Antes.** Las 10 preguntas al modelo base, con la tabla de puntuaciones (estilo y corrección, de 0 a 2).
-4. **Entrenamiento** con Unsloth Studio y el modelo de vuestro tipo de equipo, con *Format* **auto** y un 10 % de validación. Guardad la configuración y capturad las gráficas.
-5. **Después.** Las mismas 10 preguntas al modelo ajustado y la misma tabla.
-6. **Experimento de vuestro grupo** (en la tarjeta): una segunda ejecución con ese cambio. ¿Qué pasa con la pérdida de validación y con las respuestas? ¿Hay sobreajuste? ¿Cómo lo sabéis?
-7. **Exportación** del mejor modelo a GGUF en **Q8_0**, importado en LM Studio.
+3. **Antes.** Las 10 preguntas al modelo base, en LM Studio, con **temperatura 0** y **Think desactivado**. Puntuad cada respuesta en una tabla como la del ejemplo:
+    - **Estilo:** 0 = no sigue el estilo; 1 = a medias o neutro; 2 = lo sigue claramente.
+    - **Correcta:** 0 = falsa o inventada; 1 = incompleta o con algún error; 2 = correcta.
+4. **Entrenamiento** en Unsloth Studio con el modelo de vuestro equipo y **los mismos ajustes del ejemplo**: *Format* **auto**, *Eval split* **10 %**, *Epochs* 3, *Learning Rate* 2e-4, *LoRA Rank* 16, *Alpha* 32, *Batch Size* 4, *Context Length* 1024 y, en **Optimization**, *Gradient Accumulation* **1**. Pulsad **Save** para guardar la configuración (un archivo YAML) y capturad las gráficas de pérdida de entrenamiento y de validación.
+5. **Después.** Exportad el modelo a GGUF en **Q8_0** e importadlo en LM Studio (como en el paso 7 del ejemplo). Haced las mismas 10 preguntas, con los mismos ajustes (temperatura 0, sin Think), y puntuadlas igual.
+6. **Experimento de vuestro grupo** (en la tarjeta): un segundo entrenamiento con **solo ese cambio** (el resto, igual que en el paso 4). Guardad su configuración, capturad sus gráficas y haced **tres** de las 10 preguntas al modelo del experimento en el chat de Unsloth Studio (no hace falta exportarlo). ¿Qué pasa con la pérdida de validación y con las respuestas? ¿Hay sobreajuste? ¿Cómo lo sabéis?
 
 ## Lo específico de cada grupo
 
@@ -166,12 +169,13 @@ Se entregan como se explica en [Cómo se entrega](segunda-parte.md#como-se-entre
 **En el ZIP**, además del PDF:
 
 - El archivo JSONL.
-- La configuración guardada (YAML) de los dos entrenamientos.
+- La configuración guardada (YAML) de los dos entrenamientos: el del paso 4 y el del experimento.
 
 **En tu web:**
 
-- La lista de los ejemplos escritos por vosotros.
+- Los números de línea de los ejemplos escritos por vosotros.
 - Capturas completas de las gráficas de pérdida.
-- La tabla de puntuaciones antes y después.
+- La tabla de puntuaciones antes y después (las 10 preguntas).
+- Las tres respuestas del modelo del experimento.
 - La captura de LM Studio con vuestro modelo cargado.
 - Las conclusiones del experimento.
